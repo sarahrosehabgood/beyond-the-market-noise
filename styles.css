@@ -1,0 +1,668 @@
+
+/* =========================================
+   STOCK MARKET RESEARCH WEBSITE
+   Mixed editorial design with rainbow accents
+   ========================================= */
+
+/* COLOUR PALETTE */
+
+:root {
+  --market-navy: #111827;
+  --market-dark: #1c2638;
+  --market-blue: #4385f5;
+  --market-purple: #a477ed;
+  --market-teal: #35c9b0;
+  --market-coral: #ff806e;
+  --market-yellow: #f4c95d;
+  --market-text: #273449;
+  --market-muted: #69778a;
+  --market-background: #f5f7fb;
+  --market-white: #ffffff;
+}
+
+/* GENERAL PAGE STYLING */
+
+body {
+  background-color: var(--market-background);
+  color: var(--market-text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.7;
+}
+
+/* NAVIGATION BAR */
+
+.navbar {
+  background-color: var(--market-navy) !important;
+  border-bottom: 3px solid transparent;
+  border-image: linear-gradient(
+    to right,
+    var(--market-blue),
+    var(--market-purple),
+    var(--market-coral),
+    var(--market-yellow),
+    var(--market-teal)
+  ) 1;
+}
+
+.navbar .navbar-brand,
+.navbar .nav-link {
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+/* HOMEPAGE: BLUE-GREY HOVER */
+
+body:has(.hero-banner):not(:has(.methodology-hero)):not(:has(.glossary-hero)):not(:has(.about-hero))
+.navbar .nav-link:hover {
+  color: #aebbd0 !important;
+}
+
+/* DOW JONES PAGE: BLUE HOVER */
+
+body:has(.dow-hero) .navbar .nav-link:hover {
+  color: var(--market-blue) !important;
+}
+
+/* S&P 500 PAGE: PURPLE HOVER */
+
+body:has(.sp-hero) .navbar .nav-link:hover {
+  color: var(--market-purple) !important;
+}
+
+/* NASDAQ PAGE: TEAL HOVER */
+
+body:has(.nasdaq-hero) .navbar .nav-link:hover {
+  color: var(--market-teal) !important;
+}
+
+/* METHODOLOGY: CORAL HOVER */
+
+body:has(.methodology-hero) .navbar .nav-link:hover {
+  color: var(--market-coral) !important;
+}
+
+/* GLOSSARY: ROSE-PINK NAVIGATION HOVER */
+
+body:has(.glossary-hero) .navbar .nav-link:hover {
+  color: #D66B91 !important;
+}
+
+/* ABOUT: GOLD HOVER */
+
+body:has(.about-hero) .navbar .nav-link:hover {
+  color: var(--market-yellow) !important;
+}
+
+/* HEADINGS */
+
+h1, h2, h3 {
+  color: var(--market-navy);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+h1 {
+  margin-bottom: 1.2rem;
+}
+
+h2 {
+  margin-top: 2.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e1e6ef;
+}
+
+/* LINKS */
+
+a {
+  color: #386fd0;
+}
+
+a:hover {
+  color: #8155c9;
+}
+
+/* TABLES */
+
+table {
+  background-color: var(--market-white);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+thead {
+  background-color: var(--market-dark);
+  color: white;
+}
+
+/* BLOCKQUOTES */
+
+blockquote {
+  border-left: 4px solid var(--market-purple);
+  background-color: #ffffff;
+  padding: 1rem 1.3rem;
+  border-radius: 0 10px 10px 0;
+}
+
+/* CODE */
+
+pre {
+  border-radius: 10px;
+}
+
+/* FOOTER */
+
+.nav-footer {
+  background-color: var(--market-navy);
+  color: #d5deeb;
+  padding: 1.5rem;
+}
+
+/* RESPONSIVE SPACING */
+
+#quarto-content {
+  padding-bottom: 3rem;
+}
+
+/* =========================================
+   HOMEPAGE DESIGN
+   ========================================= */
+
+/* HERO BANNER */
+
+.hero-banner {
+  background: linear-gradient(125deg, #111827 0%, #263653 65%, #44345f 100%);
+  color: white;
+  padding: 4rem 3rem;
+  margin: 1rem 0 3rem;
+  border-radius: 18px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-banner h1 {
+  color: white;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 850;
+  line-height: 1.05;
+  max-width: 850px;
+  margin: 1.2rem 0;
+}
+
+.hero-eyebrow {
+  color: #69dfc7;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.hero-subtitle {
+  color: #e2e9f5;
+  font-size: 1.35rem;
+  font-weight: 600;
+  max-width: 700px;
+  margin: 1.5rem 0 1rem;
+}
+
+.hero-description {
+  color: #bdc9dc;
+  max-width: 680px;
+  font-size: 1rem;
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 2rem;
+}
+
+.hero-tags a {
+  display: inline-block;
+  border: 1px solid #8292ac;
+  border-radius: 30px;
+  padding: 0.45rem 0.9rem;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-tags .dow-tag:hover {
+  background-color: var(--market-blue);
+  border-color: var(--market-blue);
+  color: white;
+}
+
+.hero-tags .sp-tag:hover {
+  background-color: var(--market-purple);
+  border-color: var(--market-purple);
+  color: white;
+}
+
+.hero-tags .nasdaq-tag:hover {
+  background-color: var(--market-teal);
+  border-color: var(--market-teal);
+  color: white;
+}
+
+/* INDEX CARDS */
+
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.2rem;
+  margin: 2rem 0;
+}
+
+.index-card {
+  background: white;
+  border-radius: 14px;
+  padding: 1.5rem;
+  border-top: 5px solid #4385f5;
+  box-shadow: 0 5px 18px rgba(25, 40, 65, 0.07);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.index-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(25, 40, 65, 0.12);
+}
+
+.index-card h3 {
+  margin-top: 0.8rem;
+  font-size: 1.6rem;
+}
+
+.index-card p {
+  color: var(--market-muted);
+  margin-bottom: 1.2rem;
+}
+
+.index-card a {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+}
+
+.index-label {
+  color: var(--market-muted);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.dow-card {
+  border-top-color: var(--market-blue);
+}
+
+.dow-card a {
+  color: var(--market-blue);
+}
+
+.sp-card {
+  border-top-color: var(--market-purple);
+}
+
+.sp-card a {
+  color: var(--market-purple);
+}
+
+.nasdaq-card {
+  border-top-color: var(--market-teal);
+}
+
+.nasdaq-card a {
+  color: #159b87;
+}
+
+/* RESEARCH NOTE */
+
+.research-note {
+  background: #eee9fb;
+  border-left: 5px solid var(--market-purple);
+  border-radius: 0 12px 12px 0;
+  padding: 1.2rem 1.5rem;
+  margin: 2rem 0;
+}
+
+/* SMALL SCREEN ADJUSTMENTS */
+
+@media (max-width: 800px) {
+  .index-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-banner {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .index-card p {
+    min-height: 0;
+  }
+}
+
+/* =========================================
+   PROJECT CREDITS
+   ========================================= */
+
+.project-credit {
+  background: linear-gradient(120deg, #e9eefb, #f0eafa);
+  border-radius: 16px;
+  padding: 2rem;
+  margin-top: 4rem;
+  text-align: center;
+}
+
+.project-credit h2 {
+  border: none;
+  margin: 0.8rem 0;
+  font-size: 1.25rem;
+}
+
+.project-credit p {
+  margin-bottom: 0.3rem;
+}
+
+.credit-eyebrow {
+  color: #69778a;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+/* HOMEPAGE: LIGHT NAVY SECTION UNDERLINES */
+
+body:has(.hero-banner):not(:has(.methodology-hero)):not(:has(.about-hero)) h2 {
+  border-bottom-color: #aebbd0;
+}
+
+/* =========================================
+   DOW JONES PAGE
+   ========================================= */
+
+.dow-hero {
+  background: linear-gradient(125deg, #111827 0%, #203d68 65%, #315e9e 100%);
+  border-bottom: 5px solid var(--market-blue);
+}
+
+.index-hero {
+  color: white;
+  padding: 3rem;
+  margin: 1rem 0 3rem;
+  border-radius: 18px;
+}
+
+.index-hero h1 {
+  color: white;
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  font-weight: 850;
+  letter-spacing: -0.04em;
+  margin: 1rem 0;
+}
+
+.index-hero p {
+  color: #e0e8f5;
+  font-size: 1.15rem;
+  max-width: 750px;
+}
+
+.index-eyebrow {
+  color: #8bb8ff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.index-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #8bb8ff;
+  border-radius: 30px;
+  padding: 0.3rem 0.9rem 0.2rem;
+  margin-top: 1.2rem;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  position: relative;
+}
+
+/* DOW JONES: LIGHT BLUE SECTION UNDERLINES */
+
+body:has(.dow-hero) h2 {
+  border-bottom-color: #c8dcfa;
+}
+
+/* RESPONSIVE HERO */
+
+@media (max-width: 800px) {
+  .index-hero {
+    padding: 2rem 1.5rem;
+  }
+}
+
+/* DOW JONES HERO TAG ALIGNMENT */
+
+.dow-hero .index-hero-tag {
+  line-height: 1;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   S&P 500 PAGE
+   ========================================= */
+
+.sp-hero {
+  background: linear-gradient(125deg, #211735 0%, #513675 65%, #8055b7 100%);
+  border-bottom: 5px solid var(--market-purple);
+}
+
+.sp-hero .index-eyebrow {
+  color: #d2baff;
+}
+
+.sp-hero .index-hero-tag {
+  border-color: #d2baff;
+}
+
+/* S&P 500: LIGHT PURPLE SECTION UNDERLINES */
+
+body:has(.sp-hero) h2 {
+  border-bottom-color: #dfd0f5;
+}
+
+/* =========================================
+   NASDAQ PAGE
+   ========================================= */
+
+.nasdaq-hero {
+  background: linear-gradient(125deg, #102b2d 0%, #17675f 65%, #159b91 100%);
+  border-bottom: 5px solid var(--market-teal);
+}
+
+.nasdaq-hero .index-eyebrow {
+  color: #8ce8d8;
+}
+
+.nasdaq-hero .index-hero-tag {
+  border-color: #8ce8d8;
+}
+
+/* NASDAQ: LIGHT TEAL SECTION UNDERLINES */
+
+body:has(.nasdaq-hero) h2 {
+  border-bottom-color: #bfece4;
+}
+
+/* METHODOLOGY HERO: CORAL ACCENT */
+
+.methodology-hero {
+  background: linear-gradient(
+    125deg,
+    #211827 0%,
+    #593449 65%,
+    #a64f68 100%
+  );
+  border-bottom: 5px solid var(--market-coral);
+}
+
+.methodology-hero .hero-eyebrow {
+  color: #ffb5bd;
+}
+
+.methodology-hero .methodology-tag {
+  border-color: #ffb5bd;
+  cursor: default;
+}
+
+/* METHODOLOGY: LIGHT CORAL SECTION UNDERLINES */
+
+body:has(.methodology-hero) h2 {
+  border-bottom-color: #f2c2c8;
+}
+
+/* ABOUT HERO: GOLD ACCENT */
+
+.about-hero {
+  background: linear-gradient(
+    125deg,
+    #292319 0%,
+    #594627 65%,
+    #947039 100%
+  );
+  border-bottom: 5px solid var(--market-yellow);
+}
+
+.about-hero .hero-eyebrow {
+  color: #f5d995;
+}
+
+.about-hero .hero-tags span {
+  display: inline-block;
+  border: 1px solid #f5d995;
+  border-radius: 30px;
+  padding: 0.45rem 0.9rem;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* ABOUT: LIGHT GOLD SECTION UNDERLINES */
+
+body:has(.about-hero) h2 {
+  border-bottom-color: #f2dfb0;
+}
+
+/* =========================================
+   ========================================= */
+
+.glossary-hero {
+  background: linear-gradient(
+    125deg,
+    #38202F 0%,
+    #71334F 65%,
+    #A94370 100%
+  );
+  border-bottom: 5px solid #D66B91;
+}
+
+.glossary-hero .hero-eyebrow {
+  color: #F3B5CC;
+}
+
+.glossary-hero .hero-tags span {
+  display: inline-block;
+  border: 1px solid #F3B5CC;
+  border-radius: 30px;
+  padding: 0.45rem 0.9rem;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* GLOSSARY: LIGHT ROSE SECTION UNDERLINES */
+
+body:has(.glossary-hero) h2 {
+  border-bottom-color: #F0C6D6;
+}
+
+/* GLOSSARY: ROSE-PINK NAVIGATION HOVER */
+
+body:has(.glossary-hero) .navbar .nav-link:hover {
+  color: #D66B91 !important;
+}
+
+/* =========================================
+   GLOSSARY PAGE: ROSE-PINK ACCENT
+   ========================================= */
+
+.glossary-hero {
+  background: linear-gradient(
+    125deg,
+    #38202F 0%,
+    #71334F 65%,
+    #A94370 100%
+  );
+  border-bottom: 5px solid #D66B91;
+}
+
+.glossary-hero .hero-eyebrow {
+  color: #F3B5CC;
+}
+
+.glossary-hero .hero-tags span {
+  display: inline-block;
+  border: 1px solid #F3B5CC;
+  border-radius: 30px;
+  padding: 0.45rem 0.9rem;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* GLOSSARY: LIGHT ROSE UNDERLINES */
+
+body:has(.glossary-hero) h2 {
+  border-bottom: 2px solid #F0C6D6 !important;
+}
+
+/* =========================================
+   SHARED HERO TAG ALIGNMENT
+   ========================================= */
+
+.about-hero .hero-tags span,
+.methodology-hero .methodology-tag,
+.index-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 30px;
+  padding: 0.45rem 0.9rem;
+  border-style: solid;
+  border-width: 1px;
+  border-radius: 30px;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+
+/* RESET PARAGRAPH SPACING INSIDE INDEX HERO TAGS */
+.index-hero-tag p {
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+}

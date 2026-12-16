@@ -1,0 +1,319 @@
+---
+title: ""
+---
+
+::::::: {.hero-banner .methodology-hero}
+::: hero-eyebrow
+BEHIND THE ANALYSIS
+:::
+
+# HOW DID WE INVESTIGATE THE MARKETS?
+
+::: hero-subtitle
+From historical data to out-of-sample forecasts.
+:::
+
+::: hero-description
+An overview of the research design, data preparation, statistical methods and forecasting models used to investigate the relationship between economic indicators and stock-market returns.
+:::
+
+::: hero-tags
+[RESEARCH DESIGN]{.methodology-tag} [STATISTICAL METHODS]{.methodology-tag} [FORECASTING RESULTS]{.methodology-tag}
+:::
+:::::::
+
+## Research design
+
+This project investigates whether selected economic and financial indicators can help explain and predict monthly stock-market returns. The analysis focuses on three major US stock-market indices: the Dow Jones Industrial Average, the S&P 500, and the Nasdaq Composite.
+
+Five forecasting approaches were developed and evaluated for each index. The models were estimated using historical observations and assessed using a later period that was not included in the original training sample.
+
+The research follows a chronological approach: historical data are used to estimate the models, and subsequent observations are used to evaluate their forecasting performance.
+
+## Data collection and preparation
+
+The project began with raw economic, financial, and stock-market datasets collected from their respective sources. These datasets were cleaned and organised before being used in the statistical analysis.
+
+Where the original sources did not provide data at the frequency or in the format required for the project, additional calculations were performed:
+
+- **Year-over-year changes:** Calculated by comparing each observation with the corresponding month in the previous year. These represent 12-month percentage changes.
+
+- **Monthly averages:** Calculated when the original dataset did not provide monthly figures.
+
+- **Quarterly averages:** Calculated when the original dataset did not provide quarterly figures.
+
+The cleaned datasets were saved separately from the raw data and used as inputs for the final analysis script. This preparation provided a consistent structure for aligning the economic indicators with monthly stock-market returns.
+
+## Data and variables
+
+### Stock-market data
+
+The dependent variables are monthly price returns for three major US stock-market indices:
+
+- Dow Jones Industrial Average
+
+- S&P 500
+
+- Nasdaq Composite
+
+The available cleaned monthly return data cover January 1980 to December 2026. The final analysis script loads the prepared return dataset and checks that observations are in chronological order, that there are no duplicate months, and that the monthly sequence contains no missing observations or gaps.
+
+The returns are expressed as percentages. They represent price returns rather than dividend-adjusted total returns.
+
+The original mathematical formula used to calculate the index returns is not documented in the available analysis script. Accordingly, this project does not make a claim about whether the underlying calculation used simple or logarithmic returns.
+
+### Initial economic and financial predictors
+
+Six economic and financial indicators were selected for the initial linear and [quadratic regression](glossary.qmd#quadratic-regression) models:
+
+- **US Consumer Price Index (CPI):** year-over-year inflation.
+
+- **Policy uncertainty:** a measure of US economic policy uncertainty.
+
+- **Gold:** percentage change in gold prices.
+
+- **Producer Price Index (PPI):** year-over-year producer-price inflation.
+
+- **USD/CAD exchange rate:** percentage change in the exchange rate between the US and Canadian dollars.
+
+- **Inflation expectations:** a measure of expected future inflation.
+
+Not every indicator was used in every index model. The [predictor](glossary.qmd#predictor) combinations were selected separately for each stock-market index.
+
+| Index | Two-predictor model | Three-predictor model |
+|----|----|----|
+| Dow Jones | US CPI and policy uncertainty | US CPI, policy uncertainty, and gold |
+| S&P 500 | PPI and policy uncertainty | PPI, policy uncertainty, and gold |
+| Nasdaq | Policy uncertainty and USD/CAD | Policy uncertainty, USD/CAD, and inflation expectations |
+
+### Additional LASSO candidate predictors
+
+[LASSO regression](glossary.qmd#lasso-regression) considered a broader group of 15 potential predictors. These included the six indicators used in the initial regression models, along with additional commodity, credit, currency, interest-rate, and uncertainty measures.
+
+The complete candidate set was:
+
+| Category | Candidate predictors |
+|----|----|
+| Commodity prices | Copper, gold, platinum, and silver percentage changes |
+| Credit conditions | Total credit year-over-year change |
+| Currency | USD/CAD percentage change |
+| Inflation | US CPI, PPI, and inflation expectations |
+| Mortgage rates | 30-year mortgage rate |
+| Economic uncertainty | Canadian and US policy uncertainty |
+| Interest rates | Federal funds rate, 10-year Treasury yield, and 2-year Treasury yield |
+
+This larger candidate set allowed LASSO to determine which variables contributed most usefully to its forecasts while applying a penalty to unnecessary coefficients.
+
+## Predictor timing and data alignment
+
+The analysis uses information associated with one month to forecast the stock-market return in the following month.
+
+For the initial linear and quadratic models, predictor months run from January 1989 to December 2019 for the training data, and from January 2020 to October 2026 for the later-period data. Each predictor observation is matched to the index return in the following month.
+
+Assumed publication lags were applied when aligning the initial six predictors:
+
+- CPI and PPI observations were taken from one month before the predictor month.
+
+- Policy uncertainty, gold, USD/CAD, and inflation expectations were taken from the predictor month itself.
+
+For LASSO, each of the 15 candidate predictors was aligned individually using its own assumed publication lag. Most were assigned a one-month lag, while total credit, CPI, and PPI were assigned two-month lags.
+
+These timing assumptions were applied consistently when constructing the training and testing datasets. However, the publication delays were not independently verified. This is an important limitation because an indicator may not have been publicly available as early as the assumed timing suggests.
+
+The resulting datasets pair each predictor observation with the actual stock-market return in the following month.
+
+## Training and testing periods
+
+### Why did we begin in 1989?
+
+The analysis begins in January 1989. An earlier starting point, such as 1988, had initially been considered. However, the project proposal specified 1989, so we retained that date to remain consistent with our original research plan.
+
+The choice also reflected a desire to avoid beginning the analysis too close to the October 1987 stock-market crash, commonly known as Black Monday. Starting in 1989 allowed time for markets to move beyond the immediate aftermath of that major disruption before the period examined in our study. This provided a more suitable starting point for investigating relationships between economic indicators and stock-market returns over the following decades.
+
+### Why did we split the data at 2020?
+
+We divided the observations chronologically rather than randomly. The training period ends with target returns from January 2020, while the testing period begins with target returns from February 2020. This allows the models to be estimated using historical information and then evaluated on later observations, reflecting the way forecasting would work in practice.
+
+The split also separates the period before 2020 from the substantially different market conditions that followed, including the disruption associated with the COVID-19 pandemic. This provides an opportunity to examine whether relationships estimated using earlier data remained useful in a later and less predictable market environment.
+
+The training period contains 372 monthly observations, compared with 81 observations in the common testing period used to compare all five forecasting approaches. The testing period was kept separate from model estimation so that its observations could provide an independent assessment of forecasting performance.
+
+### Training period
+
+The original linear regression models were trained using 372 monthly observations.
+
+- Predictor months: January 1989 to December 2019.
+
+- Corresponding target months: February 1989 to January 2020.
+
+This period provided the historical observations used to estimate the initial regression models.
+
+### Out-of-sample testing period
+
+The models were subsequently evaluated using later observations from February 2020 to November 2026.
+
+These observations were not included in the original training period. This provides an out-of-sample assessment of forecasting performance rather than simply measuring how well the models reproduce the data used to estimate them.
+
+For the final comparison of all five forecasting approaches, results were aligned over a common set of 81 monthly observations.
+
+## Statistical models
+
+Five forecasting approaches were evaluated for each stock-market index.
+
+### 1. Two-predictor linear regression
+
+The first model uses two selected explanatory variables to estimate the relationship between economic conditions and monthly stock-market returns.
+
+Ordinary least squares (OLS) regression was used to estimate the coefficients.
+
+### 2. Three-predictor linear regression
+
+The second model adds a third explanatory variable to the corresponding two-predictor model.
+
+Comparing these models helps assess whether including an additional predictor improves explanatory or forecasting performance.
+
+### 3. Two-predictor quadratic regression
+
+The quadratic models extend the linear regression approach by including squared versions of the explanatory variables.
+
+This allows the relationship between a predictor and stock-market returns to take a curved rather than strictly linear form.
+
+Predictors were standardised using the means and standard deviations from the training data. The same training-period values were then applied to the testing data, preventing information from the testing period from influencing the standardisation process.
+
+### 4. Three-predictor quadratic regression
+
+The three-predictor quadratic models apply the same approach while retaining all three explanatory variables.
+
+The quadratic models include linear and squared predictor terms, but do not include interaction terms.
+
+Their performance was compared with the corresponding linear models to determine whether allowing for nonlinear relationships improved the results.
+
+### 5. LASSO regression
+
+The final approach uses Least Absolute Shrinkage and Selection Operator (LASSO) regression.
+
+Unlike ordinary least squares regression, LASSO applies a penalty to the size of the estimated coefficients. This can shrink some coefficients to zero, effectively removing less useful predictors from the model.
+
+Fifteen candidate predictors were considered for each index. The regularisation parameter, lambda, was selected using chronological validation.
+
+The validation process began with 240 observations. Each subsequent validation forecast was generated using only observations available before the forecast target. A grid of 60 lambda values, ranging from 10 to 0.001, was evaluated. The value producing the lowest validation RMSE was selected separately for each index.
+
+The final LASSO models were then fitted using the full training data and their selected lambda values.
+
+## Model diagnostics and statistical inference
+
+Several diagnostic procedures were used to examine the reliability of the linear regression models and the behaviour of their residuals.
+
+### Multicollinearity
+
+Variance inflation factors (VIFs) were calculated to investigate whether explanatory variables were strongly [correlated](glossary.qmd#correlation) with one another. High [multicollinearity](glossary.qmd#multicollinearity) can make individual regression coefficients more difficult to estimate precisely.
+
+### Residual autocorrelation
+
+The Durbin–Watson statistic and Ljung–Box tests were used to investigate whether regression residuals exhibited autocorrelation.
+
+The Ljung–Box tests considered residual relationships across 12 monthly lags.
+
+### Heteroskedasticity and ARCH effects
+
+A Breusch–Pagan-style auxiliary regression was used to examine whether residual variance changed with fitted values.
+
+Additional ARCH-style tests examined whether squared residuals were related to their own previous values. These tests considered lag lengths of 1–3, 1–6, 1–9, and 1–12 months.
+
+### Residual distribution
+
+Residual means, standard deviations, skewness, kurtosis, and extreme observations were examined. Normal probability plots and plots of squared residuals over time were also generated.
+
+### Robust standard errors
+
+Because financial time-series data can exhibit changing volatility and dependence over time, coefficient inference was examined using both HC3 [heteroskedasticity](glossary.qmd#heteroskedasticity)-consistent [standard errors](glossary.qmd#standard-error) and [Newey–West standard errors](glossary.qmd#newey-west-standard-errors).
+
+The Newey–West calculations used a 12-month lag, with additional sensitivity checks at 3, 6, and 9 months.
+
+These methods provide more cautious inference when the usual regression assumptions about error variance and dependence may not hold.
+
+### Analysis of variance (ANOVA)
+
+[Analysis of variance (ANOVA)](glossary.qmd#anova) was used to examine the overall statistical significance of the selected multiple linear regression models.
+
+ANOVA separates the variation in the dependent variable into variation explained by the regression model and unexplained residual variation. The resulting F-test assesses whether the explanatory variables, considered together, provide statistically significant explanatory power.
+
+ANOVA tables were generated for the selected two-predictor and three-predictor linear regression models for each stock-market index. The overall F-statistics and corresponding [p-values](glossary.qmd#p-value) were used to assess whether each regression model was statistically significant.
+
+Nested-model F-tests were also used when comparing linear and quadratic regression models to determine whether adding squared predictor terms significantly improved model fit.
+
+These conventional ANOVA and F-tests were considered alongside the HC3 and Newey–West robust standard error results. This distinction is important because conventional regression F-tests rely on assumptions about the error structure, whereas robust inference provides an additional assessment when heteroskedasticity or autocorrelation may be present.
+
+## Forecast evaluation
+
+Forecast performance was evaluated using several complementary measures.
+
+### Root mean squared error (RMSE)
+
+[RMSE](glossary.qmd#root-mean-squared-error-rmse) measures the typical size of forecasting errors, giving larger errors greater influence because the errors are squared before averaging.
+
+A lower RMSE indicates better forecasting performance.
+
+### Mean absolute error (MAE)
+
+[MAE](glossary.qmd#mean-absolute-error-mae) measures the average absolute difference between actual and predicted returns. Unlike RMSE, it does not square the errors, making it less sensitive to particularly large forecasting mistakes.
+
+A lower MAE indicates better forecasting performance.
+
+### Out-of-sample R-squared
+
+Two versions of [out-of-sample R-squared](glossary.qmd#out-of-sample-r-squared) were calculated.
+
+The first compares the model's forecast errors with a forecast of zero return. The second compares them with a forecast based on the mean return from the original training period.
+
+Positive values indicate improvement over the corresponding benchmark, while negative values indicate worse performance.
+
+### Directional accuracy
+
+[Directional accuracy](glossary.qmd#directional-accuracy) measures the percentage of months in which a model correctly predicts whether the market return will be positive or negative.
+
+This measure is distinct from RMSE and MAE. A model may forecast the size of returns reasonably well without correctly identifying whether the market will rise or fall.
+
+### Benchmark comparisons
+
+The models were compared with a [historical-mean benchmark](glossary.qmd#historical-mean-benchmark), which uses the average return from the training period as its forecast.
+
+Directional accuracy was also compared with an always-positive benchmark, which predicts a positive return every month.
+
+These benchmarks help establish whether the more complex models provide a meaningful improvement over simple forecasting approaches.
+
+## Comparing the models
+
+The two-predictor and three-predictor linear regression models were compared using paired forecast-error tests. These comparisons examined whether the additional predictor produced a statistically meaningful reduction in squared forecasting errors.
+
+Newey–West standard errors were also applied to the mean difference in squared errors to account for potential time dependence.
+
+The linear, quadratic, and LASSO models were then compared using their out-of-sample RMSE, MAE, R-squared, and directional accuracy over the common testing period.
+
+For each index, the model with the lowest RMSE was identified as the best-performing model under that particular criterion. Its performance was then compared with the historical-mean benchmark.
+
+## Limitations
+
+Several limitations should be considered when interpreting the results.
+
+- **Predictor timing:** Publication-lag assumptions were applied when aligning economic indicators with returns. These assumptions were provisional and were not independently verified, so some risk of information-timing bias may remain.
+
+- **Model selection:** Predictor combinations were selected from a wider set of potential relationships. This creates a risk of selection bias and multiple-testing effects.
+
+- **Financial volatility:** Stock-market returns can experience periods of unusually high volatility, making historical relationships difficult to carry forward into future periods.
+
+- **Testing conditions:** The out-of-sample period includes unusual economic and financial conditions, including the COVID-19 pandemic and its aftermath.
+
+- **Return measurement:** The analysis uses monthly price returns rather than dividend-adjusted total returns.
+
+- **Explanatory power:** Even when a model performs better than a benchmark, it may explain only a relatively small proportion of the variation in monthly returns.
+
+The results should therefore be interpreted as an evaluation of the selected models over the observed testing period, not as evidence that economic indicators can reliably predict future stock-market movements.
+
+## Overall research conclusion
+
+The analysis found that the three-predictor linear regression models achieved the lowest RMSE for the Dow Jones and S&P 500, while LASSO achieved the lowest RMSE for the Nasdaq.
+
+However, none of the five forecasting approaches outperformed the always-positive benchmark in predicting market direction.
+
+The findings demonstrate that forecasting the size of stock-market returns and correctly predicting their direction are two different challenges. Although some models improved on the historical-mean benchmark, their results also highlight the limitations of using a relatively small set of economic indicators to forecast complex financial markets.

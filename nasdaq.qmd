@@ -1,0 +1,137 @@
+---
+title: "Nasdaq Composite"
+---
+
+::::: {.index-hero .nasdaq-hero}
+::: index-eyebrow
+MARKET ANALYSIS · 03
+:::
+
+# The Nasdaq Composite.
+
+An investigation into the relationship between economic indicators and monthly returns of the Nasdaq Composite, with particular attention to forecasting performance.
+
+::: index-hero-tag
+TECHNOLOGY-HEAVY · BROAD MARKET
+:::
+:::::
+
+## Understanding the market
+
+The Nasdaq Composite is a broad stock market index containing thousands of securities listed on the Nasdaq Stock Market. It has substantial exposure to technology and growth-oriented companies.
+
+This analysis investigates whether selected economic indicators help explain and forecast monthly Nasdaq Composite returns.
+
+## The forecasting results
+
+The models were evaluated using observations outside the original training period. The final out-of-sample comparison covered **February 2020 to November 2026**, consisting of 81 monthly observations.
+
+### Best-performing model
+
+Unlike the Dow Jones and S&P 500, the Nasdaq Composite achieved its lowest forecasting errors using the [LASSO](glossary.qmd#lasso-regression) model.
+
+| Evaluation measure | LASSO model | Historical-mean benchmark |
+|:-------------------|------------:|--------------------------:|
+| RMSE               |      5.7619 |                    6.0054 |
+| MAE                |      4.7125 |                    4.8340 |
+
+The LASSO model achieved lower [RMSE](glossary.qmd#root-mean-squared-error-rmse) and [MAE](glossary.qmd#mean-absolute-error-mae) than the [historical-mean benchmark](glossary.qmd#historical-mean-benchmark) during the evaluation period.
+
+### Actual and forecast returns
+
+The following chart compares actual Nasdaq Composite returns with forecasts from the three-predictor linear regression model. This chart provides a view of the linear model's forecasts; the LASSO model, rather than this linear specification, achieved the lowest RMSE and MAE.
+
+![Actual monthly Nasdaq Composite returns compared with three-predictor linear regression forecasts and the historical-mean benchmark.](images/nasdaq_return_actual_vs_forecast.png){#fig-nasdaq-actual-forecast}
+
+### Comparing actual and predicted returns
+
+The scatter plot compares actual returns with predictions from all five model specifications, including LASSO. Points closer to the diagonal line represent more accurate predictions.
+
+![Actual Nasdaq Composite returns plotted against predictions from the five forecasting models.](images/nasdaq_return_actual_vs_predicted.png){#fig-nasdaq-actual-predicted}
+
+### Comparing forecasting errors
+
+RMSE and MAE provide complementary measures of forecasting error. Lower values indicate better forecasting performance.
+
+![Nasdaq Composite: root mean squared error (RMSE) comparison across forecasting models.](images/nasdaq_return_rmse_comparison.png){#fig-nasdaq-rmse}
+
+![Nasdaq Composite: mean absolute error (MAE) comparison across forecasting models.](images/nasdaq_return_mae_comparison.png){#fig-nasdaq-mae}
+
+### Did the models predict market direction?
+
+[Directional accuracy](glossary.qmd#directional-accuracy) measures how often a model correctly predicts whether the index will have a positive or negative monthly return. This is different from RMSE and MAE, which measure how close the predicted return is to the actual return.
+
+The following table compares the LASSO model, which achieved the lowest forecasting errors, with a simple always-positive benchmark.
+
+| Model                     | Directional accuracy |
+|:--------------------------|---------------------:|
+| LASSO                     |               58.02% |
+| Always-positive benchmark |               62.96% |
+
+The two-predictor linear regression and two-predictor [quadratic regression](glossary.qmd#quadratic-regression) models achieved the highest directional accuracy among the five models, at 61.73%. Neither matched the benchmark.
+
+The always-positive benchmark simply predicts that the market will rise every month. Although this is a basic approach, it helps assess whether more complicated models actually improve on that prediction.
+
+None of the selected models outperformed this benchmark in terms of directional accuracy. This illustrates why a model can produce smaller forecasting errors without necessarily being better at predicting whether the market will rise or fall.
+
+## What did LASSO select?
+
+LASSO applies a penalty to [regression coefficients](glossary.qmd#coefficient), which can shrink some estimates to zero and remove their corresponding predictors from the model.
+
+For the Nasdaq Composite, the selected LASSO model retained six economic predictors:
+
+- Copper price change
+- Gold price change
+- USD/CAD exchange rate
+- Inflation expectations
+- Policy uncertainty
+- Producer Price Index (PPI)
+
+The Dow Jones and S&P 500 LASSO models selected intercept-only specifications, whereas the Nasdaq model retained these six predictors.
+
+## Examining the regression models
+
+### Overall model significance (ANOVA)
+
+[Analysis of variance (ANOVA)](glossary.qmd#anova) was used to assess whether the economic predictors, considered together, explained a [statistically significant](glossary.qmd#statistical-significance) proportion of the variation in Nasdaq Composite returns.
+
+| Model           | F-statistic | p-value |
+|-----------------|-------------|---------|
+| Two-predictor   | 4.14        | 0.0166  |
+| Three-predictor | 4.07        | 0.0073  |
+
+Both regression models were statistically significant at the 5% level. The three-predictor model had the smaller p-value, indicating stronger evidence against the null hypothesis that all its slope coefficients were zero.
+
+However, this does not mean that the three-predictor model necessarily provides better forecasts. The LASSO model, which uses a different set of predictors, achieved the lowest forecasting errors for the Nasdaq during the evaluation period.
+
+## Examining the regression coefficients
+
+The following plot presents the estimated coefficients from the three-predictor linear regression model, together with approximate 95% [Newey–West](glossary.qmd#newey-west-standard-errors) [confidence intervals](glossary.qmd#confidence-interval). This is a separate regression specification from the six-predictor LASSO model that achieved the best forecasting performance.
+
+![Nasdaq Composite three-predictor regression coefficient estimates with approximate 95% Newey-West confidence intervals.](images/nasdaq_return_coefficients.png){#fig-nasdaq-coefficients}
+
+The Newey–West results identified policy uncertainty and the USD/CAD exchange rate as statistically significant individual predictors at the 5% level in this three-predictor regression specification. Inflation expectations narrowly missed the 5% threshold.
+
+These coefficient results should not be confused with the LASSO model's predictor selection. They describe a separate regression specification.
+
+## What do these results tell us?
+
+The Nasdaq Composite differed from the other two indices in the model that achieved the lowest forecasting errors. LASSO retained six predictors and outperformed the historical-mean benchmark on both RMSE and MAE during the evaluation period.
+
+This suggests that the relationship between economic indicators and market returns may vary across stock market indices. A model that performs best for one index does not necessarily perform best for another.
+
+The results do not establish that the selected predictors will continue to improve forecasts in future periods. Their usefulness may depend on the economic environment and the evaluation period.
+
+## Important limitations
+
+The results represent statistical associations rather than evidence of causation.
+
+Several limitations should be considered:
+
+- **Forecasting uncertainty:** Performance during one evaluation period may not continue under different economic conditions.
+- **Model selection:** LASSO predictor selection depends on the penalty applied and the data used to estimate the model.
+- **Statistical uncertainty:** Individual coefficient estimates and predictor selection should be interpreted with appropriate caution.
+- **Model specification:** Other economic indicators or alternative model structures may provide additional information.
+- **Data timing:** Publication-lag assumptions were applied when aligning economic indicators with returns. These assumptions were provisional and were not independently verified, so some risk of information-timing bias may remain.
+
+Overall, LASSO achieved the strongest relative forecasting performance for the Nasdaq Composite among the selected models, although the results should not be interpreted as evidence of reliable future market predictions.

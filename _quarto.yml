@@ -1,0 +1,35 @@
+
+project:
+  type: website
+
+website:
+  title: "Stock Market Research"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: dow-jones.qmd
+        text: Dow Jones
+      - href: sp-500.qmd
+        text: S&P 500
+      - href: nasdaq.qmd
+        text: Nasdaq
+      - href: methodology.qmd
+        text: Methodology & Results
+      - href: glossary.qmd
+        text: Glossary
+      - href: about.qmd
+        text: About
+  page-footer:
+    left: "Sarah Rose Habgood & Dave Lepinoy"
+    right: "Brock University"
+    background: "#111827"
+    foreground: "#ffffff"
+
+format:
+  html:
+    theme:
+      - cosmo
+      - brand
+    css: styles.css
+    toc: true

@@ -1,0 +1,129 @@
+---
+title: "Glossary of Key Terms"
+---
+
+::: {.hero-banner .glossary-hero}
+
+<div class="hero-eyebrow">THE LANGUAGE OF THE MARKETS</div>
+
+# THE TERMS BEHIND THE ANALYSIS.
+
+<div class="hero-subtitle">
+A guide to the statistics, finance and forecasting terminology used in this project.
+</div>
+
+<div class="hero-tags">
+<span>STATISTICS</span>
+<span>FINANCIAL MARKETS</span>
+<span>FORECASTING</span>
+</div>
+
+:::
+
+## Adjusted R-squared {#adjusted-r-squared}
+
+Adjusted R-squared measures how much of the variation in a response variable is explained by a regression model, while accounting for the number of predictors included. Unlike ordinary R-squared, it can decrease when additional predictors do not improve the model sufficiently.
+
+## Analysis of variance (ANOVA) {#anova}
+
+Analysis of variance (ANOVA) is a statistical method used to compare sources of variation in data. In this project, an overall ANOVA F-test assesses whether the predictors in a regression model, considered together, provide statistically significant explanatory power. Nested-model F-tests are also used to compare certain regression models.
+
+## Benchmark {#benchmark}
+
+A benchmark is a reference method against which a model's performance is compared. This project uses historical-mean forecasts and an always-positive directional prediction as benchmarks.
+
+## Coefficient {#coefficient}
+
+A coefficient is an estimated value in a regression model that describes the relationship between a predictor and the response variable, holding the other included predictors constant. Its sign indicates the direction of the estimated relationship, while its size indicates the estimated change associated with a one-unit change in the predictor.
+
+## Confidence interval {#confidence-interval}
+
+A confidence interval is a range of plausible values for an unknown population quantity, calculated using sample data. A 95% confidence interval is produced by a method that would contain the true value in approximately 95% of repeated samples under the method's assumptions.
+
+## Correlation {#correlation}
+
+Correlation describes the strength and direction of an association between two variables. A correlation does not, by itself, establish that one variable causes changes in the other.
+
+## Directional accuracy {#directional-accuracy}
+
+Directional accuracy measures how often a forecasting model correctly predicts the direction of a return: positive or negative. It does not measure how close the predicted return is to the actual return.
+
+## Forecast {#forecast}
+
+A forecast is an estimate of a future or not-yet-observed value. In this project, the models use economic and financial predictors to forecast monthly stock-market returns.
+
+## Heteroskedasticity {#heteroskedasticity}
+
+Heteroskedasticity occurs when the variance of a regression model's errors is not constant across observations. It can affect conventional standard errors and statistical tests, even when the estimated regression coefficients remain unchanged.
+
+## Historical-mean benchmark {#historical-mean-benchmark}
+
+The historical-mean benchmark forecasts each return using the average return observed in the training data. It provides a simple reference point for assessing whether more complicated models improve forecasting accuracy.
+
+## LASSO regression {#lasso-regression}
+
+Least Absolute Shrinkage and Selection Operator (LASSO) is a regression method that adds a penalty to the model-fitting process. This penalty can shrink some estimated coefficients to exactly zero, effectively removing those predictors from the model.
+
+## Lagged variable {#lagged-variable}
+
+A lagged variable is a variable measured in an earlier period. Using lagged predictors helps ensure that a forecast is based on information that would have been available before the return being forecast.
+
+## Mean absolute error (MAE) {#mean-absolute-error-mae}
+
+Mean absolute error measures the average absolute difference between predicted and actual values. It describes the typical size of forecasting errors without allowing positive and negative errors to cancel each other out. Lower MAE indicates smaller average errors.
+
+## Multicollinearity {#multicollinearity}
+
+Multicollinearity occurs when two or more predictors in a regression model are strongly related to one another. It can make individual coefficient estimates less precise and more difficult to interpret.
+
+## Newey-West standard errors {#newey-west-standard-errors}
+
+Newey-West standard errors adjust statistical inference to account for heteroskedasticity and autocorrelation in regression errors. They can be used to produce adjusted standard errors, test statistics and p-values for regression coefficients.
+
+## Out-of-sample forecasting {#out-of-sample-forecasting}
+
+Out-of-sample forecasting evaluates predictions on observations that were not used to estimate the model. It provides a more realistic assessment of how a model may perform on new data.
+
+## Out-of-sample R-squared {#out-of-sample-r-squared}
+
+Out-of-sample R-squared compares a model's forecasting errors with those of a reference forecast over the testing period. Its interpretation depends on the benchmark used; a positive value indicates improvement over that benchmark, while a negative value indicates worse performance.
+## p-value {#p-value}
+
+A p-value measures how unusual the observed statistical result, or a more extreme result, would be if a specified null hypothesis were true. A small p-value provides evidence against that hypothesis. It does not measure the probability that the hypothesis is true or the practical importance of a result.
+
+## Predictor {#predictor}
+
+A predictor is a variable used by a statistical model to help explain or forecast another variable. In this project, predictors include selected economic and financial indicators.
+
+## Quadratic regression {#quadratic-regression}
+
+Quadratic regression extends a linear regression model by including squared predictor terms. This allows the model to represent certain curved relationships between predictors and the response variable.
+
+## Response variable {#response-variable}
+
+The response variable is the outcome that a statistical model attempts to explain or forecast. In this project, the response variables are monthly returns for the three stock-market indices.
+
+## Root mean squared error (RMSE) {#root-mean-squared-error-rmse}
+
+Root mean squared error measures forecasting error by taking the square root of the average squared differences between predicted and actual values. Because errors are squared, larger mistakes receive greater weight. Lower RMSE indicates better forecasting accuracy.
+
+## R-squared {#r-squared}
+
+R-squared measures the proportion of variation in the response variable that is explained by a regression model in the data used to fit it. A higher value indicates that the model explains more of that variation, but does not necessarily mean it will forecast new observations accurately.
+
+## Standard error {#standard-error}
+
+A standard error measures the estimated uncertainty or sampling variability of a statistical estimate. For a regression coefficient, it indicates how precisely the coefficient has been estimated.
+
+## Statistical significance {#statistical-significance}
+
+A result is described as statistically significant when it meets a chosen threshold for evidence against a specified null hypothesis. In this project, a 5% significance level is commonly used. Statistical significance does not necessarily imply that a result is large, important in practice or useful for forecasting.
+
+## Testing data {#testing-data}
+
+Testing data are observations set aside to evaluate a model after it has been fitted. They are not used to estimate the model's coefficients. Keeping the testing period separate helps assess how well the model forecasts observations it has not previously seen.
+
+## Training data {#training-data}
+
+Training data are the observations used to estimate a statistical model. The model learns the relationships between its predictors and response variable from this portion of the data.
+

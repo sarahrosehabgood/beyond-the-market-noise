@@ -1,0 +1,107 @@
+
+---
+title: ""
+---
+
+::: {.hero-banner}
+
+# BEYOND THE MARKET NOISE.
+
+<div class="hero-subtitle">
+Can economic indicators actually tell us where the stock market is going?
+</div>
+
+<div class="hero-description">
+An investigation into the predictive power of economic factors across three of the world's most closely followed stock market indices.
+</div>
+
+<div class="hero-tags">
+<a class="dow-tag" href="dow-jones.html">DOW JONES</a>
+<a class="sp-tag" href="sp-500.html">S&P 500</a>
+<a class="nasdaq-tag" href="nasdaq.html">NASDAQ</a>
+</div>
+
+:::
+
+## The question behind the numbers
+
+Financial markets are influenced by countless economic forces. Interest rates, inflation, employment, consumer confidence and political uncertainty are all commonly expected to influence stock market performance.
+
+But how useful are these factors when it comes to actually predicting market movements?
+
+This research investigates that question using historical data, statistical modelling and out-of-sample forecasting.
+
+::: {.research-note}
+
+**New to the terminology?**
+
+Not sure what terms like RMSE, ANOVA or LASSO mean? Our glossary explains the key statistical and financial terms used throughout this project.
+
+[Explore the glossary](glossary.html).
+
+:::
+
+## Three markets. One investigation.
+
+We examine three major stock market indices, each representing a different segment of the American equity market.
+
+::: {.index-grid}
+
+<div class="index-card dow-card">
+<div class="index-label">01 · BLUE CHIP</div>
+<h3>Dow Jones</h3>
+<p>The Dow Jones Industrial Average tracks 30 prominent publicly traded American companies.</p>
+<a href="dow-jones.html">EXPLORE THE DOW JONES →</a>
+</div>
+
+<div class="index-card sp-card">
+<div class="index-label">02 · BROAD MARKET</div>
+<h3>S&P 500</h3>
+<p>The S&P 500 represents approximately 500 leading American companies across major industries.</p>
+<a href="sp-500.html">EXPLORE THE S&P 500 →</a>
+</div>
+
+<div class="index-card nasdaq-card">
+<div class="index-label">03 · TECHNOLOGY-HEAVY</div>
+<h3>Nasdaq</h3>
+<p>The Nasdaq Composite captures a broad collection of securities listed on the Nasdaq exchange.</p>
+<a href="nasdaq.html">EXPLORE THE NASDAQ →</a>
+</div>
+
+:::
+
+## What did we discover?
+
+The results show that some models predicted the size of monthly returns more accurately than a historical-mean benchmark. However, none improved on a simple strategy of predicting a positive return every month when identifying market direction.
+
+In particular:
+
+- Linear regression models generally produced more accurate forecasts than their quadratic extensions.
+- The three-predictor linear regression model performed best for the Dow Jones and S&P 500, while LASSO performed best for the Nasdaq.
+- None of the five models outperformed the always-positive benchmark in directional accuracy.
+
+The findings challenge the assumption that identifying economic relationships necessarily translates into accurate market forecasts.
+
+::: {.research-note}
+
+**An important distinction**
+
+Statistical relationships do not establish causation. This project investigates predictive usefulness, not whether individual economic factors directly cause stock market movements.
+
+:::
+
+## Explore the research
+
+Continue to the individual index analyses, or visit the [methodology page](methodology.html) to learn how the data was collected, how the models were developed and how their forecasting performance was evaluated.
+
+::: {.project-credit}
+
+<div class="credit-eyebrow">A STATISTICS COURSE RESEARCH PROJECT</div>
+
+## Research conducted by
+
+**Sarah Rose Habgood & Dave Lepinoy**
+
+Brock University
+
+:::

@@ -1,0 +1,186 @@
+---
+title: "Dow Jones Industrial Average"
+---
+
+::::: {.index-hero .dow-hero}
+::: index-eyebrow
+MARKET ANALYSIS · 01
+:::
+
+# The Dow Jones.
+
+A closer look at whether commonly expected economic indicators can help explain and predict movements in the Dow Jones Industrial Average.
+
+::: index-hero-tag
+BLUE CHIP · 30 COMPANIES
+:::
+:::::
+
+## Understanding the market
+
+The Dow Jones Industrial Average (DJIA) is one of the most widely recognised stock market indices in the United States. It tracks 30 prominent publicly traded American companies.
+
+This analysis investigates the relationship between monthly Dow Jones returns and a selection of economic indicators.
+
+The central question is whether these indicators provide useful information when explaining historical market movements and forecasting future returns.
+
+## The forecasting results
+
+The analysis compared multiple linear regression, [quadratic regression](glossary.qmd#quadratic-regression) and [LASSO](glossary.qmd#lasso-regression) models. Their forecasting performance was evaluated using observations outside the original training period.
+
+The final out-of-sample evaluation covered **February 2020 to November 2026**, consisting of 81 monthly observations.
+
+### Best-performing model
+
+The three-predictor multiple linear regression model achieved the lowest [RMSE](glossary.qmd#root-mean-squared-error-rmse) among the selected Dow Jones models.
+
+### Comparison with the historical-mean benchmark
+
+| Evaluation measure | Improvement |
+|:-------------------|------------:|
+| RMSE               |       1.63% |
+| MAE                |       4.15% |
+
+These figures represent improvements over the [historical-mean forecasting benchmark](glossary.qmd#historical-mean-benchmark).
+
+### What about the other models?
+
+- The quadratic regression extension performed worse than the linear model.
+- LASSO selected an intercept-only model for the Dow Jones, meaning it did not retain any economic predictors.
+- Despite improvements over the historical-mean benchmark, none of the selected models outperformed the always-positive directional benchmark.
+
+### Actual and forecast returns
+
+The following chart compares actual monthly Dow Jones returns with forecasts from the three-predictor linear regression model. The historical-mean benchmark is included for reference.
+
+![Actual monthly Dow Jones returns compared with three-predictor linear regression forecasts and the historical-mean benchmark.](images/dow_return_actual_vs_forecast.png){#fig-dow-actual-forecast}
+
+### Comparing actual and predicted returns
+
+The scatter plot compares actual returns with predictions from all five model specifications. Points closer to the diagonal line represent more accurate predictions.
+
+![Actual Dow Jones returns plotted against predictions from the five forecasting models.](images/dow_return_actual_vs_predicted.png){#fig-dow-actual-predicted}
+
+### Comparing forecasting errors
+
+RMSE and MAE provide two complementary measures of forecasting error. Lower values indicate better forecasting performance.
+
+![Dow Jones: root mean squared error (RMSE) comparison across forecasting models.](images/dow_return_rmse_comparison.png){#fig-dow-rmse}
+
+![Dow Jones: mean absolute error (MAE) comparison across forecasting models.](images/dow_return_mae_comparison.png){#fig-dow-mae}
+
+### Did the models predict market direction?
+
+[Directional accuracy](glossary.qmd#directional-accuracy) measures how often a model correctly predicts whether the index will have a positive or negative monthly return. This is different from RMSE and [MAE](glossary.qmd#mean-absolute-error-mae), which measure how close the predicted return is to the actual return.
+
+The following table compares the three-predictor linear regression model, which achieved the lowest forecasting errors, with a simple always-positive benchmark.
+
+| Model                             | Directional accuracy |
+|:----------------------------------|---------------------:|
+| Three-predictor linear regression |               61.73% |
+| Always-positive benchmark         |               64.20% |
+
+The LASSO model achieved the highest directional accuracy among the five models, at 64.20%, matching the benchmark.
+
+The always-positive benchmark simply predicts that the market will rise every month. Although this is a basic approach, it helps assess whether more complicated models actually improve on that prediction.
+
+None of the selected models outperformed this benchmark in terms of directional accuracy. This illustrates why a model can produce smaller forecasting errors without necessarily being better at predicting whether the market will rise or fall.
+
+## Examining the regression models
+
+The original training analysis considered two multiple linear regression specifications. Both models used monthly economic indicators to explain subsequent Dow Jones returns.
+
+The three-predictor model extended the two-predictor model by adding the percentage change in gold prices.
+
+| Model | Economic predictors |
+|:-----------------------------------|:-----------------------------------|
+| Two-predictor | US CPI year-over-year inflation; policy uncertainty |
+| Three-predictor | US CPI year-over-year inflation; policy uncertainty; gold price change |
+
+### How well did the models explain returns?
+
+The following table summarises the explanatory power of the two regression specifications.
+
+| Measure                 | Two-predictor | Three-predictor |
+|-------------------------|---------------|-----------------|
+| R-squared               | 1.03%         | 1.63%           |
+| Adjusted R-squared      | 0.49%         | 0.83%           |
+| Residual standard error | 4.010         | 4.003           |
+
+The three-predictor model explained slightly more variation in Dow Jones returns than the two-predictor model. However, both models had relatively low explanatory power.
+
+### Overall model significance (ANOVA)
+
+[Analysis of variance (ANOVA)](glossary.qmd#anova) was used to assess whether the economic predictors, considered together, explained a statistically [significant](glossary.qmd#statistical-significance) proportion of the variation in Dow Jones returns.
+
+| Model           | F-statistic | p-value |
+|-----------------|-------------|---------|
+| Two-predictor   | 1.92        | 0.1481  |
+| Three-predictor | 2.03        | 0.1089  |
+
+Neither model was statistically significant at the 5% level. This means there is insufficient evidence that the predictors, considered jointly, provided significant explanatory power in the original training data.
+
+These results are consistent with the relatively low R-squared values reported above.
+
+### Did adding gold improve the model?
+
+A nested-model comparison tested whether including the gold price predictor significantly improved the three-predictor model.
+
+The comparison produced an F-statistic of **2.2463** and a [p-value](glossary.qmd#p-value) of **0.1348**.
+
+Because this p-value exceeds 0.05, there is insufficient evidence that adding the gold price predictor significantly improved the model's in-sample fit.
+
+## Examining the individual predictors
+
+[Regression coefficients](glossary.qmd#coefficient) estimate the relationship between each economic indicator and subsequent Dow Jones returns, holding the other predictors constant.
+
+However, ordinary regression standard errors can be unreliable when financial data exhibit [heteroskedasticity](glossary.qmd#heteroskedasticity) or autocorrelation. For this reason, the analysis also used [Newey–West standard errors](glossary.qmd#newey-west-standard-errors), which account for heteroskedasticity and autocorrelation.
+
+### Newey–West results
+
+The following table reports the estimated coefficients and Newey–West p-values using a 12-month lag.
+
+| Predictor | Two-predictor estimate | p-value | Three-predictor estimate | p-value |
+|:--------------|--------------:|--------------:|--------------:|--------------:|
+| US CPI inflation | -0.2112 | 0.2691 | -0.2284 | 0.2477 |
+| Policy uncertainty | 0.0071 | 0.2600 | 0.0078 | 0.2166 |
+| Gold price change | — | — | -0.0710 | 0.1738 |
+
+None of the individual predictors was statistically significant at the 5% level using Newey–West standard errors.
+
+The results also remained non-significant when the Newey–West lag length was varied between 3, 6, 9 and 12 months.
+
+This suggests that the estimated relationships are not sufficiently strong to establish statistically significant individual predictor effects in the original training analysis.
+
+### Visualising the three-predictor model coefficients
+
+The following plot displays the estimated coefficients and approximate 95% Newey–West [confidence intervals](glossary.qmd#confidence-interval) for the three-predictor linear regression model. Intervals that cross zero indicate that the corresponding coefficient is not statistically significant at the 5% level.
+
+![Dow Jones three-predictor regression coefficient estimates with approximate 95% Newey-West confidence intervals.](images/dow_return_coefficients.png){#fig-dow-coefficients}
+
+## What do these results tell us?
+
+The Dow Jones results illustrate an important distinction between explaining historical returns and forecasting future returns.
+
+The regression models explained only a small proportion of the variation in historical Dow Jones returns. Furthermore, none of the individual economic predictors demonstrated a statistically significant relationship using the robust inference procedure.
+
+Nevertheless, the three-predictor model achieved the best relative forecasting performance among the selected Dow Jones models, improving on the historical-mean benchmark.
+
+These findings do not necessarily contradict one another. A model can perform better than a benchmark on out-of-sample error measures without having statistically significant individual regression coefficients.
+
+However, the failure to outperform the always-positive directional benchmark highlights the limitations of using these economic indicators to predict the direction of Dow Jones movements.
+
+## Important limitations
+
+The results represent statistical associations rather than evidence of causation.
+
+Several limitations should be considered when interpreting the findings:
+
+- **Limited explanatory power:** The selected economic indicators account for only a small proportion of the variation in Dow Jones returns.
+- **Statistical uncertainty:** None of the individual predictors is statistically significant under Newey–West robust inference.
+- **Model specification:** Other economic variables, market characteristics or nonlinear relationships may provide additional information.
+- **Forecasting limitations:** Improvements in RMSE and MAE do not necessarily translate into more accurate predictions of market direction.
+- **Observation period:** Forecasting performance may vary under different economic conditions and over different testing periods.
+- **Data timing:** Publication-lag assumptions were applied when aligning economic indicators with returns. These assumptions were provisional and were not independently verified, so some risk of information-timing bias may remain.
+
+Overall, the findings suggest that the selected economic indicators offer limited explanatory and forecasting value for the Dow Jones Industrial Average.

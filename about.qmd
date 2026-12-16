@@ -1,0 +1,52 @@
+---
+title: ""
+---
+
+::: {.hero-banner .about-hero}
+
+<div class="hero-eyebrow">THE PEOPLE BEHIND THE PROJECT</div>
+
+# TWO RESEARCHERS. THREE MARKETS. ONE INVESTIGATION.
+
+<div class="hero-subtitle">
+A closer look at the project behind the numbers.
+</div>
+
+<div class="hero-description">
+A Statistics Course Research Project at Brock University, exploring the relationship between economic indicators and stock-market returns.
+</div>
+
+<div class="hero-tags">
+<span>STATISTICS</span>
+<span>FINANCIAL MARKETS</span>
+<span>BROCK UNIVERSITY</span>
+</div>
+
+:::
+
+## About this project
+
+How much can economic and financial indicators tell us about the behaviour of the stock market?
+
+This project explores that question by examining monthly returns for three major US stock-market indices: the Dow Jones Industrial Average, the S&P 500, and the Nasdaq Composite.
+
+Using historical data and statistical modelling, we investigated whether selected economic indicators could help explain market returns and improve forecasts of future performance.
+
+The project compares several forecasting approaches, evaluates their performance on observations outside the original training period, and considers what the results can—and cannot—tell us about predicting financial markets.
+
+## The researchers
+
+This project was conducted by **Dave Lepinoy and Sarah Rose Habgood** as part of a Statistics Course Research Project at Brock University.
+
+Together, we worked on collecting and preparing the data, developing the statistical models, evaluating their performance, and communicating the findings through this website.
+
+## Exploring the research
+
+The website is organised around three stock-market indices, alongside a dedicated explanation of the research methods and results.
+
+- **Dow Jones:** An examination of forecasting performance for the Dow Jones Industrial Average.
+- **S&P 500:** An investigation of the broader large-cap US market.
+- **Nasdaq:** An examination of the technology-heavy Nasdaq Composite.
+- **Methodology & Results:** An overview of the datasets, statistical techniques, forecasting models, and evaluation methods used throughout the project.
+
+For a closer look at how the analysis was conducted, visit the [Methodology & Results page](methodology.html).

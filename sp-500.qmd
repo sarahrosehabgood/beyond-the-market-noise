@@ -1,0 +1,121 @@
+---
+title: "S&P 500"
+---
+
+::::: {.index-hero .sp-hero}
+::: index-eyebrow
+MARKET ANALYSIS · 02
+:::
+
+# The S&P 500.
+
+An examination of the relationship between economic indicators and monthly returns of the S&P 500, including an evaluation of their usefulness for forecasting.
+
+::: index-hero-tag
+LARGE-CAP · 500 COMPANIES
+:::
+:::::
+
+## Understanding the market
+
+The S&P 500 is a major US stock market index representing approximately 500 leading publicly traded companies. It provides a broad indication of the performance of the US large-cap equity market.
+
+This analysis investigates whether selected economic indicators help explain and forecast monthly S&P 500 returns.
+
+## The forecasting results
+
+The models were evaluated using observations outside the original training period. The final out-of-sample comparison covered **February 2020 to November 2026**, consisting of 81 monthly observations.
+
+### Best-performing model
+
+The three-predictor multiple linear regression model achieved the lowest [RMSE](glossary.qmd#root-mean-squared-error-rmse) among the selected S&P 500 models.
+
+| Evaluation measure | Three-predictor model | Historical-mean benchmark |
+|:-------------------|----------------------:|--------------------------:|
+| RMSE               |                4.7024 |                    4.8769 |
+| MAE                |                3.7933 |                    3.9335 |
+
+The three-predictor model achieved lower RMSE and MAE than the [historical-mean benchmark](glossary.qmd#historical-mean-benchmark) during the evaluation period.
+
+### Actual and forecast returns
+
+The following chart compares actual S&P 500 returns with forecasts from the three-predictor linear regression model. The historical-mean benchmark is included for reference.
+
+![Actual monthly S&P 500 returns compared with three-predictor linear regression forecasts and the historical-mean benchmark.](images/sp500_return_actual_vs_forecast.png){#fig-sp500-actual-forecast}
+
+### Comparing actual and predicted returns
+
+The scatter plot compares actual returns with predictions from all five model specifications. Points closer to the diagonal line represent more accurate predictions.
+
+![Actual S&P 500 returns plotted against predictions from the five forecasting models.](images/sp500_return_actual_vs_predicted.png){#fig-sp500-actual-predicted}
+
+### Comparing forecasting errors
+
+RMSE and MAE provide complementary measures of forecasting error. Lower values indicate better forecasting performance.
+
+![S&P 500: root mean squared error (RMSE) comparison across forecasting models.](images/sp500_return_rmse_comparison.png){#fig-sp500-rmse}
+
+![S&P 500: mean absolute error (MAE) comparison across forecasting models.](images/sp500_return_mae_comparison.png){#fig-sp500-mae}
+
+### Did the models predict market direction?
+
+[Directional accuracy](glossary.qmd#directional-accuracy) measures how often a model correctly predicts whether the index will have a positive or negative monthly return. This is different from RMSE and [MAE](glossary.qmd#mean-absolute-error-mae), which measure how close the predicted return is to the actual return.
+
+The following table compares the three-predictor linear regression model, which achieved the lowest forecasting errors, with a simple always-positive benchmark.
+
+| Model                             | Directional accuracy |
+|:----------------------------------|---------------------:|
+| Three-predictor linear regression |               59.26% |
+| Always-positive benchmark         |               61.73% |
+
+The [LASSO](glossary.qmd#lasso-regression) model achieved the highest directional accuracy among the five models, at 61.73%, matching the benchmark.
+
+The always-positive benchmark simply predicts that the market will rise every month. Although this is a basic approach, it helps assess whether more complicated models actually improve on that prediction.
+
+None of the selected models outperformed this benchmark in terms of directional accuracy. This illustrates why a model can produce smaller forecasting errors without necessarily being better at predicting whether the market will rise or fall.
+
+## Examining the regression models
+
+### Overall model significance (ANOVA)
+
+[Analysis of variance (ANOVA)](glossary.qmd#anova) was used to assess whether the economic predictors, considered together, explained a statistically [significant](glossary.qmd#statistical-significance) proportion of the variation in S&P 500 returns.
+
+| Model           | F-statistic | p-value |
+|-----------------|-------------|---------|
+| Two-predictor   | 3.54        | 0.0299  |
+| Three-predictor | 2.96        | 0.0324  |
+
+Both regression models were statistically significant at the 5% level. This indicates that the predictors, considered jointly, provided statistically significant explanatory power in the original training data.
+
+However, overall model significance does not establish that every individual predictor is significant or that the models will necessarily forecast future returns accurately. The out-of-sample forecasting results provide a separate assessment of predictive performance.
+
+## Examining the regression coefficients
+
+[Regression coefficients](glossary.qmd#coefficient) estimate the relationship between economic indicators and subsequent S&P 500 returns, holding the other predictors constant.
+
+The following plot presents the estimated coefficients from the three-predictor linear regression model, together with approximate 95% [Newey–West](glossary.qmd#newey-west-standard-errors) [confidence intervals](glossary.qmd#confidence-interval). These intervals account for [heteroskedasticity](glossary.qmd#heteroskedasticity) and autocorrelation in the regression errors.
+
+![S&P 500 three-predictor regression coefficient estimates with approximate 95% Newey-West confidence intervals.](images/sp500_return_coefficients.png){#fig-sp500-coefficients}
+
+The Newey–West results did not identify statistically significant individual predictors at the 5% level.
+
+## What do these results tell us?
+
+The three-predictor linear regression model achieved the strongest forecasting performance among the selected S&P 500 models when evaluated using RMSE and MAE.
+
+Its performance was better than the historical-mean benchmark over the common 81-month evaluation period. However, improvements in forecasting error do not, by themselves, establish that individual economic indicators have statistically significant relationships with future returns.
+
+The results should therefore be interpreted as evidence of relative forecasting performance within the models examined, rather than proof that the selected indicators reliably predict the S&P 500.
+
+## Important limitations
+
+The results represent statistical associations rather than evidence of causation.
+
+Several limitations should be considered:
+
+- **Forecasting uncertainty:** Performance during one evaluation period may not continue under different economic conditions.
+- **Statistical uncertainty:** The individual predictors were not statistically significant under Newey–West robust inference.
+- **Model specification:** Other economic indicators or alternative model structures may provide additional information.
+- **Data timing:** Publication-lag assumptions were applied when aligning economic indicators with returns. These assumptions were provisional and were not independently verified, so some risk of information-timing bias may remain.
+
+Overall, the three-predictor model performed better than the historical-mean benchmark, although the results do not establish statistically significant individual predictor effects.
