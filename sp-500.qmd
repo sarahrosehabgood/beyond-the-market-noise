@@ -135,7 +135,9 @@ plot_ly() %>%
 
 The scatter plot compares actual returns with predictions from all five model specifications. Points closer to the diagonal line represent more accurate predictions.
 
-![Actual S&P 500 returns plotted against predictions from the five forecasting models.](images/sp500_return_actual_vs_predicted.png){#fig-sp500-actual-predicted}
+<div id="sp500-scatterplot" class="interactive-scatterplot" data-scatter-response="sp500_return" data-scatter-title="S&P 500 Actual vs Predicted Returns"></div>
+<script src="https://cdn.plot.ly/plotly-2.25.2.min.js"></script>
+<script src="explorer/predicted-scatter.js"></script>
 
 ### Comparing forecasting errors
 

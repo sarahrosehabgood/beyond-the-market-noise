@@ -134,7 +134,9 @@ plot_ly() %>%
 
 The scatter plot compares actual returns with predictions from all five model specifications, including LASSO. Points closer to the diagonal line represent more accurate predictions.
 
-![Actual Nasdaq Composite returns plotted against predictions from the five forecasting models.](images/nasdaq_return_actual_vs_predicted.png){#fig-nasdaq-actual-predicted}
+<div id="nasdaq-scatterplot" class="interactive-scatterplot" data-scatter-response="nasdaq_return" data-scatter-title="Nasdaq Composite Actual vs Predicted Returns"></div>
+<script src="https://cdn.plot.ly/plotly-2.25.2.min.js"></script>
+<script src="explorer/predicted-scatter.js"></script>
 
 ### Comparing forecasting errors
 

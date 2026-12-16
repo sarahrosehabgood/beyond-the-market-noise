@@ -3,6 +3,7 @@ project:
   type: website
   resources:
     - images/economic_indicator_explorer.csv
+    - images/actual_vs_predicted_scatter.csv
 
 website:
   title: "Stock Market Research"

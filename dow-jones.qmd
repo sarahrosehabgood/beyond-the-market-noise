@@ -146,7 +146,9 @@ plot_ly() %>%
 
 The scatter plot compares actual returns with predictions from all five model specifications. Points closer to the diagonal line represent more accurate predictions.
 
-![Actual Dow Jones returns plotted against predictions from the five forecasting models.](images/dow_return_actual_vs_predicted.png){#fig-dow-actual-predicted}
+<div id="dow-scatterplot" class="interactive-scatterplot" data-scatter-response="dow_return" data-scatter-title="Dow Jones Industrial Average Actual vs Predicted Returns"></div>
+<script src="https://cdn.plot.ly/plotly-2.25.2.min.js"></script>
+<script src="explorer/predicted-scatter.js"></script>
 
 ### Comparing forecasting errors
 
