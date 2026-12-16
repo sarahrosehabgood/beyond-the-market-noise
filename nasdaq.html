@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Nasdaq Composite – Stock Market Research</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d0a8df3dc05f8ca2b44a74261ea95e06.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Stock Market Research</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./dow-jones.html"> 
+<span class="menu-text">Dow Jones</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./sp-500.html"> 
+<span class="menu-text">S&amp;P 500</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./nasdaq.html" aria-current="page"> 
+<span class="menu-text">Nasdaq</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./methodology.html"> 
+<span class="menu-text">Methodology &amp; Results</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./glossary.html"> 
+<span class="menu-text">Glossary</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#understanding-the-market" id="toc-understanding-the-market" class="nav-link active" data-scroll-target="#understanding-the-market">Understanding the market</a></li>
+  <li><a href="#the-forecasting-results" id="toc-the-forecasting-results" class="nav-link" data-scroll-target="#the-forecasting-results">The forecasting results</a>
+  <ul class="collapse">
+  <li><a href="#best-performing-model" id="toc-best-performing-model" class="nav-link" data-scroll-target="#best-performing-model">Best-performing model</a></li>
+  <li><a href="#actual-and-forecast-returns" id="toc-actual-and-forecast-returns" class="nav-link" data-scroll-target="#actual-and-forecast-returns">Actual and forecast returns</a></li>
+  <li><a href="#comparing-actual-and-predicted-returns" id="toc-comparing-actual-and-predicted-returns" class="nav-link" data-scroll-target="#comparing-actual-and-predicted-returns">Comparing actual and predicted returns</a></li>
+  <li><a href="#comparing-forecasting-errors" id="toc-comparing-forecasting-errors" class="nav-link" data-scroll-target="#comparing-forecasting-errors">Comparing forecasting errors</a></li>
+  <li><a href="#did-the-models-predict-market-direction" id="toc-did-the-models-predict-market-direction" class="nav-link" data-scroll-target="#did-the-models-predict-market-direction">Did the models predict market direction?</a></li>
+  </ul></li>
+  <li><a href="#what-did-lasso-select" id="toc-what-did-lasso-select" class="nav-link" data-scroll-target="#what-did-lasso-select">What did LASSO select?</a></li>
+  <li><a href="#examining-the-regression-models" id="toc-examining-the-regression-models" class="nav-link" data-scroll-target="#examining-the-regression-models">Examining the regression models</a>
+  <ul class="collapse">
+  <li><a href="#overall-model-significance-anova" id="toc-overall-model-significance-anova" class="nav-link" data-scroll-target="#overall-model-significance-anova">Overall model significance (ANOVA)</a></li>
+  </ul></li>
+  <li><a href="#examining-the-regression-coefficients" id="toc-examining-the-regression-coefficients" class="nav-link" data-scroll-target="#examining-the-regression-coefficients">Examining the regression coefficients</a></li>
+  <li><a href="#what-do-these-results-tell-us" id="toc-what-do-these-results-tell-us" class="nav-link" data-scroll-target="#what-do-these-results-tell-us">What do these results tell us?</a></li>
+  <li><a href="#important-limitations" id="toc-important-limitations" class="nav-link" data-scroll-target="#important-limitations">Important limitations</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Nasdaq Composite</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="index-hero nasdaq-hero">
+<div class="index-eyebrow">
+<p>MARKET ANALYSIS · 03</p>
+</div>
+<section id="the-nasdaq-composite." class="level1">
+<h1>The Nasdaq Composite.</h1>
+<p>An investigation into the relationship between economic indicators and monthly returns of the Nasdaq Composite, with particular attention to forecasting performance.</p>
+<div class="index-hero-tag">
+<p>TECHNOLOGY-HEAVY · BROAD MARKET</p>
+</div>
+</section>
+</div>
+<section id="understanding-the-market" class="level2">
+<h2 class="anchored" data-anchor-id="understanding-the-market">Understanding the market</h2>
+<p>The Nasdaq Composite is a broad stock market index containing thousands of securities listed on the Nasdaq Stock Market. It has substantial exposure to technology and growth-oriented companies.</p>
+<p>This analysis investigates whether selected economic indicators help explain and forecast monthly Nasdaq Composite returns.</p>
+</section>
+<section id="the-forecasting-results" class="level2">
+<h2 class="anchored" data-anchor-id="the-forecasting-results">The forecasting results</h2>
+<p>The models were evaluated using observations outside the original training period. The final out-of-sample comparison covered <strong>February 2020 to November 2026</strong>, consisting of 81 monthly observations.</p>
+<section id="best-performing-model" class="level3">
+<h3 class="anchored" data-anchor-id="best-performing-model">Best-performing model</h3>
+<p>Unlike the Dow Jones and S&amp;P 500, the Nasdaq Composite achieved its lowest forecasting errors using the <a href="./glossary.html#lasso-regression">LASSO</a> model.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Evaluation measure</th>
+<th style="text-align: right;">LASSO model</th>
+<th style="text-align: right;">Historical-mean benchmark</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">RMSE</td>
+<td style="text-align: right;">5.7619</td>
+<td style="text-align: right;">6.0054</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">MAE</td>
+<td style="text-align: right;">4.7125</td>
+<td style="text-align: right;">4.8340</td>
+</tr>
+</tbody>
+</table>
+<p>The LASSO model achieved lower <a href="./glossary.html#root-mean-squared-error-rmse">RMSE</a> and <a href="./glossary.html#mean-absolute-error-mae">MAE</a> than the <a href="./glossary.html#historical-mean-benchmark">historical-mean benchmark</a> during the evaluation period.</p>
+</section>
+<section id="actual-and-forecast-returns" class="level3">
+<h3 class="anchored" data-anchor-id="actual-and-forecast-returns">Actual and forecast returns</h3>
+<p>The following chart compares actual Nasdaq Composite returns with forecasts from the three-predictor linear regression model. This chart provides a view of the linear model’s forecasts; the LASSO model, rather than this linear specification, achieved the lowest RMSE and MAE.</p>
+<div id="fig-nasdaq-actual-forecast" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-nasdaq-actual-forecast-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/nasdaq_return_actual_vs_forecast.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-nasdaq-actual-forecast-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Actual monthly Nasdaq Composite returns compared with three-predictor linear regression forecasts and the historical-mean benchmark.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="comparing-actual-and-predicted-returns" class="level3">
+<h3 class="anchored" data-anchor-id="comparing-actual-and-predicted-returns">Comparing actual and predicted returns</h3>
+<p>The scatter plot compares actual returns with predictions from all five model specifications, including LASSO. Points closer to the diagonal line represent more accurate predictions.</p>
+<div id="fig-nasdaq-actual-predicted" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-nasdaq-actual-predicted-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/nasdaq_return_actual_vs_predicted.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-nasdaq-actual-predicted-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Actual Nasdaq Composite returns plotted against predictions from the five forecasting models.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="comparing-forecasting-errors" class="level3">
+<h3 class="anchored" data-anchor-id="comparing-forecasting-errors">Comparing forecasting errors</h3>
+<p>RMSE and MAE provide complementary measures of forecasting error. Lower values indicate better forecasting performance.</p>
+<div id="fig-nasdaq-rmse" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-nasdaq-rmse-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/nasdaq_return_rmse_comparison.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-nasdaq-rmse-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Nasdaq Composite: root mean squared error (RMSE) comparison across forecasting models.
+</figcaption>
+</figure>
+</div>
+<div id="fig-nasdaq-mae" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-nasdaq-mae-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/nasdaq_return_mae_comparison.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-nasdaq-mae-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Nasdaq Composite: mean absolute error (MAE) comparison across forecasting models.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="did-the-models-predict-market-direction" class="level3">
+<h3 class="anchored" data-anchor-id="did-the-models-predict-market-direction">Did the models predict market direction?</h3>
+<p><a href="./glossary.html#directional-accuracy">Directional accuracy</a> measures how often a model correctly predicts whether the index will have a positive or negative monthly return. This is different from RMSE and MAE, which measure how close the predicted return is to the actual return.</p>
+<p>The following table compares the LASSO model, which achieved the lowest forecasting errors, with a simple always-positive benchmark.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Model</th>
+<th style="text-align: right;">Directional accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">LASSO</td>
+<td style="text-align: right;">58.02%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Always-positive benchmark</td>
+<td style="text-align: right;">62.96%</td>
+</tr>
+</tbody>
+</table>
+<p>The two-predictor linear regression and two-predictor <a href="./glossary.html#quadratic-regression">quadratic regression</a> models achieved the highest directional accuracy among the five models, at 61.73%. Neither matched the benchmark.</p>
+<p>The always-positive benchmark simply predicts that the market will rise every month. Although this is a basic approach, it helps assess whether more complicated models actually improve on that prediction.</p>
+<p>None of the selected models outperformed this benchmark in terms of directional accuracy. This illustrates why a model can produce smaller forecasting errors without necessarily being better at predicting whether the market will rise or fall.</p>
+</section>
+</section>
+<section id="what-did-lasso-select" class="level2">
+<h2 class="anchored" data-anchor-id="what-did-lasso-select">What did LASSO select?</h2>
+<p>LASSO applies a penalty to <a href="./glossary.html#coefficient">regression coefficients</a>, which can shrink some estimates to zero and remove their corresponding predictors from the model.</p>
+<p>For the Nasdaq Composite, the selected LASSO model retained six economic predictors:</p>
+<ul>
+<li>Copper price change</li>
+<li>Gold price change</li>
+<li>USD/CAD exchange rate</li>
+<li>Inflation expectations</li>
+<li>Policy uncertainty</li>
+<li>Producer Price Index (PPI)</li>
+</ul>
+<p>The Dow Jones and S&amp;P 500 LASSO models selected intercept-only specifications, whereas the Nasdaq model retained these six predictors.</p>
+</section>
+<section id="examining-the-regression-models" class="level2">
+<h2 class="anchored" data-anchor-id="examining-the-regression-models">Examining the regression models</h2>
+<section id="overall-model-significance-anova" class="level3">
+<h3 class="anchored" data-anchor-id="overall-model-significance-anova">Overall model significance (ANOVA)</h3>
+<p><a href="./glossary.html#anova">Analysis of variance (ANOVA)</a> was used to assess whether the economic predictors, considered together, explained a <a href="./glossary.html#statistical-significance">statistically significant</a> proportion of the variation in Nasdaq Composite returns.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>F-statistic</th>
+<th>p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Two-predictor</td>
+<td>4.14</td>
+<td>0.0166</td>
+</tr>
+<tr class="even">
+<td>Three-predictor</td>
+<td>4.07</td>
+<td>0.0073</td>
+</tr>
+</tbody>
+</table>
+<p>Both regression models were statistically significant at the 5% level. The three-predictor model had the smaller p-value, indicating stronger evidence against the null hypothesis that all its slope coefficients were zero.</p>
+<p>However, this does not mean that the three-predictor model necessarily provides better forecasts. The LASSO model, which uses a different set of predictors, achieved the lowest forecasting errors for the Nasdaq during the evaluation period.</p>
+</section>
+</section>
+<section id="examining-the-regression-coefficients" class="level2">
+<h2 class="anchored" data-anchor-id="examining-the-regression-coefficients">Examining the regression coefficients</h2>
+<p>The following plot presents the estimated coefficients from the three-predictor linear regression model, together with approximate 95% <a href="./glossary.html#newey-west-standard-errors">Newey–West</a> <a href="./glossary.html#confidence-interval">confidence intervals</a>. This is a separate regression specification from the six-predictor LASSO model that achieved the best forecasting performance.</p>
+<div id="fig-nasdaq-coefficients" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-nasdaq-coefficients-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/nasdaq_return_coefficients.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-nasdaq-coefficients-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Nasdaq Composite three-predictor regression coefficient estimates with approximate 95% Newey-West confidence intervals.
+</figcaption>
+</figure>
+</div>
+<p>The Newey–West results identified policy uncertainty and the USD/CAD exchange rate as statistically significant individual predictors at the 5% level in this three-predictor regression specification. Inflation expectations narrowly missed the 5% threshold.</p>
+<p>These coefficient results should not be confused with the LASSO model’s predictor selection. They describe a separate regression specification.</p>
+</section>
+<section id="what-do-these-results-tell-us" class="level2">
+<h2 class="anchored" data-anchor-id="what-do-these-results-tell-us">What do these results tell us?</h2>
+<p>The Nasdaq Composite differed from the other two indices in the model that achieved the lowest forecasting errors. LASSO retained six predictors and outperformed the historical-mean benchmark on both RMSE and MAE during the evaluation period.</p>
+<p>This suggests that the relationship between economic indicators and market returns may vary across stock market indices. A model that performs best for one index does not necessarily perform best for another.</p>
+<p>The results do not establish that the selected predictors will continue to improve forecasts in future periods. Their usefulness may depend on the economic environment and the evaluation period.</p>
+</section>
+<section id="important-limitations" class="level2">
+<h2 class="anchored" data-anchor-id="important-limitations">Important limitations</h2>
+<p>The results represent statistical associations rather than evidence of causation.</p>
+<p>Several limitations should be considered:</p>
+<ul>
+<li><strong>Forecasting uncertainty:</strong> Performance during one evaluation period may not continue under different economic conditions.</li>
+<li><strong>Model selection:</strong> LASSO predictor selection depends on the penalty applied and the data used to estimate the model.</li>
+<li><strong>Statistical uncertainty:</strong> Individual coefficient estimates and predictor selection should be interpreted with appropriate caution.</li>
+<li><strong>Model specification:</strong> Other economic indicators or alternative model structures may provide additional information.</li>
+<li><strong>Data timing:</strong> Publication-lag assumptions were applied when aligning economic indicators with returns. These assumptions were provisional and were not independently verified, so some risk of information-timing bias may remain.</li>
+</ul>
+<p>Overall, LASSO achieved the strongest relative forecasting performance for the Nasdaq Composite among the selected models, although the results should not be interpreted as evidence of reliable future market predictions.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Sarah Rose Habgood &amp; Dave Lepinoy</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Brock University</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
