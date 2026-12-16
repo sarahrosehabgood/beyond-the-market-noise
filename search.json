@@ -119,6 +119,13 @@
     "text": "Comparing the models\nThe two-predictor and three-predictor linear regression models were compared using paired forecast-error tests. These comparisons examined whether the additional predictor produced a statistically meaningful reduction in squared forecasting errors.\nNewey–West standard errors were also applied to the mean difference in squared errors to account for potential time dependence.\nThe linear, quadratic, and LASSO models were then compared using their out-of-sample RMSE, MAE, R-squared, and directional accuracy over the common testing period.\nFor each index, the model with the lowest RMSE was identified as the best-performing model under that particular criterion. Its performance was then compared with the historical-mean benchmark."
   },
   {
+    "objectID": "methodology.html#explore-the-economic-indicators",
+    "href": "methodology.html#explore-the-economic-indicators",
+    "title": "HOW DID WE INVESTIGATE THE MARKETS?",
+    "section": "Explore the Economic Indicators",
+    "text": "Explore the Economic Indicators\nThe interactive explorer below allows you to examine the relationship between six economic indicators and monthly stock-market returns. Select a time period, stock-market index and economic indicator to explore different combinations.\nThe historical training period (February 1989–January 2020) provides a view of relationships within the historical data. The out-of-sample period (February 2020–November 2026) allows you to explore the relationships during the final testing period.\nThe scatterplot includes a linear trend line, Pearson correlation coefficient and number of observations. These correlations describe associations in the observed data; they do not establish causation or demonstrate that an indicator can reliably forecast future returns."
+  },
+  {
     "objectID": "methodology.html#limitations",
     "href": "methodology.html#limitations",
     "title": "HOW DID WE INVESTIGATE THE MARKETS?",

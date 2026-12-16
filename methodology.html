@@ -181,6 +181,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#benchmark-comparisons" id="toc-benchmark-comparisons" class="nav-link" data-scroll-target="#benchmark-comparisons">Benchmark comparisons</a></li>
   </ul></li>
   <li><a href="#comparing-the-models" id="toc-comparing-the-models" class="nav-link" data-scroll-target="#comparing-the-models">Comparing the models</a></li>
+  <li><a href="#explore-the-economic-indicators" id="toc-explore-the-economic-indicators" class="nav-link" data-scroll-target="#explore-the-economic-indicators">Explore the Economic Indicators</a></li>
   <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
   <li><a href="#overall-research-conclusion" id="toc-overall-research-conclusion" class="nav-link" data-scroll-target="#overall-research-conclusion">Overall research conclusion</a></li>
   </ul>
@@ -481,6 +482,17 @@ ul.task-list li input[type="checkbox"] {
 <p>Newey–West standard errors were also applied to the mean difference in squared errors to account for potential time dependence.</p>
 <p>The linear, quadratic, and LASSO models were then compared using their out-of-sample RMSE, MAE, R-squared, and directional accuracy over the common testing period.</p>
 <p>For each index, the model with the lowest RMSE was identified as the best-performing model under that particular criterion. Its performance was then compared with the historical-mean benchmark.</p>
+</section>
+<section id="explore-the-economic-indicators" class="level2">
+<h2 class="anchored" data-anchor-id="explore-the-economic-indicators">Explore the Economic Indicators</h2>
+<p>The interactive explorer below allows you to examine the relationship between six economic indicators and monthly stock-market returns. Select a time period, stock-market index and economic indicator to explore different combinations.</p>
+<p>The historical training period (February 1989–January 2020) provides a view of relationships within the historical data. The out-of-sample period (February 2020–November 2026) allows you to explore the relationships during the final testing period.</p>
+<p>The scatterplot includes a linear trend line, Pearson correlation coefficient and number of observations. These correlations describe associations in the observed data; they do not establish causation or demonstrate that an indicator can reliably forecast future returns.</p>
+<div id="economic-explorer">
+
+</div>
+<script src="https://cdn.plot.ly/plotly-2.25.2.min.js"></script>
+<script src="explorer/explorer.js"></script>
 </section>
 <section id="limitations" class="level2">
 <h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
