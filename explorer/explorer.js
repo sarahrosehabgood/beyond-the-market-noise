@@ -54,6 +54,12 @@ document.addEventListener("DOMContentLoaded", async function () {
     nasdaq_return: "Nasdaq Composite"
   };
 
+  const indexColours = {
+    dow_return: "#4385f5",
+    sp500_return: "#9470c2",
+    nasdaq_return: "#36a99a"
+  };
+
   const periodLabels = {
     "Historical training period": "Historical training period (1989–2020)",
     "Out-of-sample period": "Out-of-sample testing period (2020–2026)"
@@ -220,7 +226,7 @@ document.addEventListener("DOMContentLoaded", async function () {
           mode: "markers",
           name: "Monthly observations",
           marker: {
-            color: "#2878B5",
+            color: indexColours[index],
             size: 7,
             opacity: 0.7
           },
@@ -236,7 +242,7 @@ document.addEventListener("DOMContentLoaded", async function () {
           mode: "lines",
           name: "Linear trend",
           line: {
-            color: "#D66B55",
+            color: "#ff806e",
             width: 2
           },
           hoverinfo: "skip"
