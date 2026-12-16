@@ -666,3 +666,78 @@ body:has(.glossary-hero) h2 {
   padding: 0;
   line-height: 1;
 }
+
+/* =========================================
+   ECONOMIC INDICATOR EXPLORER
+   ========================================= */
+
+.explorer-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.explorer-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-weight: 600;
+  color: #303B4B;
+}
+
+.explorer-controls select {
+  width: 100%;
+  padding: 0.65rem;
+  border: 1px solid #C8D4E2;
+  border-radius: 6px;
+  background: #FFFFFF;
+  color: #303B4B;
+  font: inherit;
+}
+
+.explorer-controls select:focus {
+  outline: 2px solid #8CB4D8;
+  outline-offset: 2px;
+}
+
+.explorer-statistics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.explorer-statistics div {
+  padding: 1rem;
+  border-left: 3px solid #8CB4D8;
+  background: #F3F6FA;
+}
+
+.explorer-statistics span {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: #626D7B;
+  font-size: 0.85rem;
+}
+
+.explorer-statistics strong {
+  display: block;
+  color: #26364A;
+  font-size: 1.15rem;
+}
+
+.explorer-interpretation {
+  margin-top: 1rem;
+  padding: 1rem 1.2rem;
+  border-left: 3px solid #8CB4D8;
+  background: #F3F6FA;
+  line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+  .explorer-controls,
+  .explorer-statistics {
+    grid-template-columns: 1fr;
+  }
+}

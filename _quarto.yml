@@ -1,6 +1,8 @@
 
 project:
   type: website
+  resources:
+    - images/economic_indicator_explorer.csv
 
 website:
   title: "Stock Market Research"

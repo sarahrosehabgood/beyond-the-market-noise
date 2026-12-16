@@ -18,7 +18,7 @@ LARGE-CAP · 500 COMPANIES
 
 ## Understanding the market
 
-The S&P 500 is a major US stock market index representing approximately 500 leading publicly traded companies. It provides a broad indication of the performance of the US large-cap equity market.
+The S&P 500 is a major US stock market index designed to represent 500 leading publicly traded US companies. The number 500 refers to the companies included in the index, rather than its value or the number of industries represented. Some companies have multiple listed share classes, meaning the index can contain more than 500 individual stock listings. It provides a broad indication of the performance of the US large-cap equity market.
 
 This analysis investigates whether selected economic indicators help explain and forecast monthly S&P 500 returns.
 
@@ -41,7 +41,95 @@ The three-predictor model achieved lower RMSE and MAE than the [historical-mean 
 
 The following chart compares actual S&P 500 returns with forecasts from the three-predictor linear regression model. The historical-mean benchmark is included for reference.
 
-![Actual monthly S&P 500 returns compared with three-predictor linear regression forecasts and the historical-mean benchmark.](images/sp500_return_actual_vs_forecast.png){#fig-sp500-actual-forecast}
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| label: fig-sp500-actual-forecast
+#| fig-cap: "Actual monthly S&P 500 returns compared with three-predictor linear regression forecasts and the historical-mean benchmark."
+#| out-width: "100%"
+
+library(plotly)
+
+sp_interactive_data <- read.csv(
+  "images/sp500_return_actual_vs_forecast.csv"
+)
+
+sp_interactive_data$target_month <- as.Date(
+  sp_interactive_data$target_month
+)
+
+sp_actual <- subset(
+  sp_interactive_data,
+  series == "Actual return"
+)
+
+sp_forecast <- subset(
+  sp_interactive_data,
+  series == "Three-predictor forecast"
+)
+
+sp_benchmark <- unique(sp_interactive_data$benchmark)[1]
+
+sp_benchmark_data <- data.frame(
+  target_month = range(sp_actual$target_month),
+  value = rep(sp_benchmark, 2)
+)
+
+plot_ly() %>%
+  add_lines(
+    data = sp_actual,
+    x = ~target_month,
+    y = ~value,
+    name = "Actual return",
+    line = list(color = "#252D3A", width = 2),
+    hovertemplate = "%{x|%b %Y}<br>Actual return: %{y:.2f}%<extra></extra>"
+  ) %>%
+  add_lines(
+    data = sp_forecast,
+    x = ~target_month,
+    y = ~value,
+    name = "Three-predictor forecast",
+    line = list(color = "#8055B7", width = 2),
+    hovertemplate = "%{x|%b %Y}<br>Forecast: %{y:.2f}%<extra></extra>"
+  ) %>%
+  add_lines(
+    data = sp_benchmark_data,
+    x = ~target_month,
+    y = ~value,
+    name = "Historical-mean benchmark",
+    line = list(color = "#777777", width = 2, dash = "dash"),
+    hovertemplate = "Historical mean: %{y:.2f}%<extra></extra>"
+  ) %>%
+  layout(
+    title = list(
+      text = paste0(
+        "<b>S&P 500 Actual vs Forecast Returns</b><br>",
+        "<sup style=\"color:#777777;\">Monthly percentage returns | Historical-mean benchmark: ",
+        round(sp_benchmark, 3),
+        "%</sup>"
+      ),
+      x = 0.03,
+      xanchor = "left"
+    ),
+    xaxis = list(title = "Month"),
+    yaxis = list(title = "Monthly return (%)", zeroline = TRUE),
+    hovermode = "x unified",
+    legend = list(orientation = "h", x = 0.5, xanchor = "center", y = -0.2),
+    annotations = list(list(
+      x = 1,
+      y = -0.38,
+      xref = "paper",
+      yref = "paper",
+      text = "Out-of-sample period: February 2020 – November 2026.",
+      showarrow = FALSE,
+      xanchor = "right",
+      yanchor = "top",
+      font = list(size = 11, color = "#777777")
+    )),
+    margin = list(t = 100, b = 145)
+  )
+```
 
 ### Comparing actual and predicted returns
 

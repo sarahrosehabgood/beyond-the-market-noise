@@ -126,9 +126,8 @@ The resulting datasets pair each predictor observation with the actual stock-mar
 
 ### Why did we begin in 1989?
 
-The analysis begins in January 1989. An earlier starting point, such as 1988, had initially been considered. However, the project proposal specified 1989, so we retained that date to remain consistent with our original research plan.
+Although the available cleaned monthly stock-market return data begin in January 1980, the study period begins in January 1989. This decision was retained from the original research proposal, which specified 1989 as the starting point. An earlier starting point, such as 1988, had initially been considered, but 1989 was chosen to allow more time for markets to move beyond the immediate aftermath of the October 1987 stock-market crash, commonly known as Black Monday. This provided a more suitable starting point for investigating relationships between economic indicators and stock-market returns over the following decades.
 
-The choice also reflected a desire to avoid beginning the analysis too close to the October 1987 stock-market crash, commonly known as Black Monday. Starting in 1989 allowed time for markets to move beyond the immediate aftermath of that major disruption before the period examined in our study. This provided a more suitable starting point for investigating relationships between economic indicators and stock-market returns over the following decades.
 
 ### Why did we split the data at 2020?
 
@@ -292,6 +291,19 @@ The linear, quadratic, and LASSO models were then compared using their out-of-sa
 
 For each index, the model with the lowest RMSE was identified as the best-performing model under that particular criterion. Its performance was then compared with the historical-mean benchmark.
 
+## Explore the Economic Indicators
+
+The interactive explorer below allows you to examine the relationship between six economic indicators and monthly stock-market returns. Select a time period, stock-market index and economic indicator to explore different combinations.
+
+The historical training period (February 1989–January 2020) provides a view of relationships within the historical data. The out-of-sample period (February 2020–November 2026) allows you to explore the relationships during the final testing period.
+
+The scatterplot includes a linear trend line, Pearson correlation coefficient and number of observations. These correlations describe associations in the observed data; they do not establish causation or demonstrate that an indicator can reliably forecast future returns.
+
+<div id="economic-explorer"></div>
+
+<script src="https://cdn.plot.ly/plotly-2.25.2.min.js"></script>
+<script src="explorer/explorer.js"></script>
+
 ## Limitations
 
 Several limitations should be considered when interpreting the results.
@@ -317,3 +329,5 @@ The analysis found that the three-predictor linear regression models achieved th
 However, none of the five forecasting approaches outperformed the always-positive benchmark in predicting market direction.
 
 The findings demonstrate that forecasting the size of stock-market returns and correctly predicting their direction are two different challenges. Although some models improved on the historical-mean benchmark, their results also highlight the limitations of using a relatively small set of economic indicators to forecast complex financial markets.
+
+Ultimately, the findings highlight how difficult it is to anticipate stock-market movements using economic indicators alone. Although these indicators can provide useful information about the broader economic environment, they cannot account for every influence on market behaviour. Predicting the direction of monthly stock-market returns can sometimes feel almost like spinning a roulette wheel: patterns and relationships may offer clues, but uncertainty remains. This reinforces the idea that economic indicators should be viewed as tools for understanding market conditions rather than reliable predictors of future market movements.

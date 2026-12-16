@@ -52,8 +52,95 @@ These figures represent improvements over the [historical-mean forecasting bench
 ### Actual and forecast returns
 
 The following chart compares actual monthly Dow Jones returns with forecasts from the three-predictor linear regression model. The historical-mean benchmark is included for reference.
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| label: fig-dow-actual-forecast
+#| fig-cap: "Actual monthly Dow Jones returns compared with three-predictor linear regression forecasts and the historical-mean benchmark."
+#| out-width: "100%"
 
-![Actual monthly Dow Jones returns compared with three-predictor linear regression forecasts and the historical-mean benchmark.](images/dow_return_actual_vs_forecast.png){#fig-dow-actual-forecast}
+library(plotly)
+
+dow_interactive_data <- read.csv(
+  "images/dow_return_actual_vs_forecast.csv"
+)
+
+dow_interactive_data$target_month <- as.Date(
+  dow_interactive_data$target_month
+)
+
+dow_actual <- subset(
+  dow_interactive_data,
+  series == "Actual return"
+)
+
+dow_forecast <- subset(
+  dow_interactive_data,
+  series == "Three-predictor forecast"
+)
+
+dow_benchmark <- unique(dow_interactive_data$benchmark)[1]
+
+dow_benchmark_data <- data.frame(
+  target_month = range(dow_actual$target_month),
+  value = rep(dow_benchmark, 2)
+)
+
+plot_ly() %>%
+  add_lines(
+    data = dow_actual,
+    x = ~target_month,
+    y = ~value,
+    name = "Actual return",
+    line = list(color = "#252D3A", width = 2),
+    hovertemplate = "%{x|%b %Y}<br>Actual return: %{y:.2f}%<extra></extra>"
+  ) %>%
+  add_lines(
+    data = dow_forecast,
+    x = ~target_month,
+    y = ~value,
+    name = "Three-predictor forecast",
+    line = list(color = "#2878B5", width = 2),
+    hovertemplate = "%{x|%b %Y}<br>Forecast: %{y:.2f}%<extra></extra>"
+  ) %>%
+  add_lines(
+    data = dow_benchmark_data,
+    x = ~target_month,
+    y = ~value,
+    name = "Historical-mean benchmark",
+    line = list(color = "#777777", width = 2, dash = "dash"),
+    hovertemplate = "Historical mean: %{y:.2f}%<extra></extra>"
+  ) %>%
+  layout(
+    title = list(
+      text = paste0(
+        "<b>Dow Jones Industrial Average Actual vs Forecast Returns</b><br>",
+        "<sup style=\"color:#777777;\">Monthly percentage returns | Historical-mean benchmark: ",
+        round(dow_benchmark, 3),
+        "%</sup>"
+      ),
+      x = 0.03,
+      xanchor = "left"
+    ),
+    xaxis = list(title = "Month"),
+    yaxis = list(title = "Monthly return (%)", zeroline = TRUE),
+    hovermode = "x unified",
+    legend = list(orientation = "h", x = 0.5, xanchor = "center", y = -0.2),
+    annotations = list(list(
+      x = 1,
+      y = -0.38,
+      xref = "paper",
+      yref = "paper",
+      text = "Out-of-sample period: February 2020 – November 2026.",
+      showarrow = FALSE,
+      xanchor = "right",
+      yanchor = "top",
+      font = list(size = 11, color = "#777777")
+    )),
+    margin = list(t = 100, b = 145)
+  )
+```
 
 ### Comparing actual and predicted returns
 
