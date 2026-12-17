@@ -2,49 +2,49 @@
   {
     "objectID": "sp-500.html",
     "href": "sp-500.html",
-    "title": "S&P 500",
+    "title": "The S&P 500.",
     "section": "",
     "text": "MARKET ANALYSIS · 02\n\n\n\nAn examination of the relationship between economic indicators and monthly returns of the S&P 500, including an evaluation of their usefulness for forecasting.\n\nLARGE-CAP · 500 COMPANIES"
   },
   {
     "objectID": "sp-500.html#understanding-the-market",
     "href": "sp-500.html#understanding-the-market",
-    "title": "S&P 500",
+    "title": "The S&P 500.",
     "section": "Understanding the market",
     "text": "Understanding the market\nThe S&P 500 is a major US stock market index designed to represent 500 leading publicly traded US companies. The number 500 refers to the companies included in the index, rather than its value or the number of industries represented. Some companies have multiple listed share classes, meaning the index can contain more than 500 individual stock listings. It provides a broad indication of the performance of the US large-cap equity market.\nThis analysis investigates whether selected economic indicators help explain and forecast monthly S&P 500 returns."
   },
   {
     "objectID": "sp-500.html#the-forecasting-results",
     "href": "sp-500.html#the-forecasting-results",
-    "title": "S&P 500",
+    "title": "The S&P 500.",
     "section": "The forecasting results",
     "text": "The forecasting results\nThe models were evaluated using observations outside the original training period. The final out-of-sample comparison covered February 2020 to November 2026, consisting of 81 monthly observations.\n\nBest-performing model\nThe three-predictor multiple linear regression model achieved the lowest RMSE among the selected S&P 500 models.\n\n\n\n\n\n\n\n\nEvaluation measure\nThree-predictor model\nHistorical-mean benchmark\n\n\n\n\nRMSE\n4.7024\n4.8769\n\n\nMAE\n3.7933\n3.9335\n\n\n\nThe three-predictor model achieved lower RMSE and MAE than the historical-mean benchmark during the evaluation period.\n\n\nActual and forecast returns\nThe following chart compares actual S&P 500 returns with forecasts from the three-predictor linear regression model. The historical-mean benchmark is included for reference.\n\n\n\n\n\n\n\n\nFigure 1: Actual monthly S&P 500 returns compared with three-predictor linear regression forecasts and the historical-mean benchmark.\n\n\n\n\n\n\nComparing actual and predicted returns\nThe scatter plot compares actual returns with predictions from all five model specifications. Points closer to the diagonal line represent more accurate predictions.\n\n\n\n\n\n\n\nComparing forecasting errors\nRMSE and MAE provide complementary measures of forecasting error. Lower values indicate better forecasting performance.\n\n\n\n\n\n\nFigure 2: S&P 500: root mean squared error (RMSE) comparison across forecasting models.\n\n\n\n\n\n\n\n\n\nFigure 3: S&P 500: mean absolute error (MAE) comparison across forecasting models.\n\n\n\n\n\nDid the models predict market direction?\nDirectional accuracy measures how often a model correctly predicts whether the index will have a positive or negative monthly return. This is different from RMSE and MAE, which measure how close the predicted return is to the actual return.\nThe following table compares the three-predictor linear regression model, which achieved the lowest forecasting errors, with a simple always-positive benchmark.\n\n\n\nModel\nDirectional accuracy\n\n\n\n\nThree-predictor linear regression\n59.26%\n\n\nAlways-positive benchmark\n61.73%\n\n\n\nThe LASSO model achieved the highest directional accuracy among the five models, at 61.73%, matching the benchmark.\nThe always-positive benchmark simply predicts that the market will rise every month. Although this is a basic approach, it helps assess whether more complicated models actually improve on that prediction.\nNone of the selected models outperformed this benchmark in terms of directional accuracy. This illustrates why a model can produce smaller forecasting errors without necessarily being better at predicting whether the market will rise or fall."
   },
   {
     "objectID": "sp-500.html#examining-the-regression-models",
     "href": "sp-500.html#examining-the-regression-models",
-    "title": "S&P 500",
+    "title": "The S&P 500.",
     "section": "Examining the regression models",
     "text": "Examining the regression models\n\nOverall model significance (ANOVA)\nAnalysis of variance (ANOVA) was used to assess whether the economic predictors, considered together, explained a statistically significant proportion of the variation in S&P 500 returns.\n\n\n\nModel\nF-statistic\np-value\n\n\n\n\nTwo-predictor\n3.54\n0.0299\n\n\nThree-predictor\n2.96\n0.0324\n\n\n\nBoth regression models were statistically significant at the 5% level. This indicates that the predictors, considered jointly, provided statistically significant explanatory power in the original training data.\nHowever, overall model significance does not establish that every individual predictor is significant or that the models will necessarily forecast future returns accurately. The out-of-sample forecasting results provide a separate assessment of predictive performance."
   },
   {
     "objectID": "sp-500.html#examining-the-regression-coefficients",
     "href": "sp-500.html#examining-the-regression-coefficients",
-    "title": "S&P 500",
+    "title": "The S&P 500.",
     "section": "Examining the regression coefficients",
     "text": "Examining the regression coefficients\nRegression coefficients estimate the relationship between economic indicators and subsequent S&P 500 returns, holding the other predictors constant.\nThe following plot presents the estimated coefficients from the three-predictor linear regression model, together with approximate 95% Newey–West confidence intervals. These intervals account for heteroskedasticity and autocorrelation in the regression errors.\n\n\n\n\n\n\nFigure 4: S&P 500 three-predictor regression coefficient estimates with approximate 95% Newey-West confidence intervals.\n\n\n\nThe Newey–West results did not identify statistically significant individual predictors at the 5% level."
   },
   {
     "objectID": "sp-500.html#what-do-these-results-tell-us",
     "href": "sp-500.html#what-do-these-results-tell-us",
-    "title": "S&P 500",
+    "title": "The S&P 500.",
     "section": "What do these results tell us?",
     "text": "What do these results tell us?\nThe three-predictor linear regression model achieved the strongest forecasting performance among the selected S&P 500 models when evaluated using RMSE and MAE.\nIts performance was better than the historical-mean benchmark over the common 81-month evaluation period. However, improvements in forecasting error do not, by themselves, establish that individual economic indicators have statistically significant relationships with future returns.\nThe results should therefore be interpreted as evidence of relative forecasting performance within the models examined, rather than proof that the selected indicators reliably predict the S&P 500."
   },
   {
     "objectID": "sp-500.html#important-limitations",
     "href": "sp-500.html#important-limitations",
-    "title": "S&P 500",
+    "title": "The S&P 500.",
     "section": "Important limitations",
     "text": "Important limitations\nThe results represent statistical associations rather than evidence of causation.\nSeveral limitations should be considered:\n\nForecasting uncertainty: Performance during one evaluation period may not continue under different economic conditions.\nStatistical uncertainty: The individual predictors were not statistically significant under Newey–West robust inference.\nModel specification: Other economic indicators or alternative model structures may provide additional information.\nData timing: Publication-lag assumptions were applied when aligning economic indicators with returns. These assumptions were provisional and were not independently verified, so some risk of information-timing bias may remain.\n\nOverall, the three-predictor model performed better than the historical-mean benchmark, although the results do not establish statistically significant individual predictor effects."
   },
@@ -142,266 +142,266 @@
   {
     "objectID": "glossary.html",
     "href": "glossary.html",
-    "title": "Glossary of Key Terms",
+    "title": "THE TERMS BEHIND THE ANALYSIS.",
     "section": "",
     "text": "THE LANGUAGE OF THE MARKETS\n\n\n\n\nA guide to the statistics, finance and forecasting terminology used in this project.\n\n\nSTATISTICS FINANCIAL MARKETS FORECASTING"
   },
   {
     "objectID": "glossary.html#adjusted-r-squared",
     "href": "glossary.html#adjusted-r-squared",
-    "title": "Glossary of Key Terms",
+    "title": "THE TERMS BEHIND THE ANALYSIS.",
     "section": "Adjusted R-squared",
     "text": "Adjusted R-squared\nAdjusted R-squared measures how much of the variation in a response variable is explained by a regression model, while accounting for the number of predictors included. Unlike ordinary R-squared, it can decrease when additional predictors do not improve the model sufficiently."
   },
   {
     "objectID": "glossary.html#anova",
     "href": "glossary.html#anova",
-    "title": "Glossary of Key Terms",
+    "title": "THE TERMS BEHIND THE ANALYSIS.",
     "section": "Analysis of variance (ANOVA)",
     "text": "Analysis of variance (ANOVA)\nAnalysis of variance (ANOVA) is a statistical method used to compare sources of variation in data. In this project, an overall ANOVA F-test assesses whether the predictors in a regression model, considered together, provide statistically significant explanatory power. Nested-model F-tests are also used to compare certain regression models."
   },
   {
     "objectID": "glossary.html#benchmark",
     "href": "glossary.html#benchmark",
-    "title": "Glossary of Key Terms",
+    "title": "THE TERMS BEHIND THE ANALYSIS.",
     "section": "Benchmark",
     "text": "Benchmark\nA benchmark is a reference method against which a model’s performance is compared. This project uses historical-mean forecasts and an always-positive directional prediction as benchmarks."
   },
   {
     "objectID": "glossary.html#coefficient",
     "href": "glossary.html#coefficient",
-    "title": "Glossary of Key Terms",
+    "title": "THE TERMS BEHIND THE ANALYSIS.",
     "section": "Coefficient",
     "text": "Coefficient\nA coefficient is an estimated value in a regression model that describes the relationship between a predictor and the response variable, holding the other included predictors constant. Its sign indicates the direction of the estimated relationship, while its size indicates the estimated change associated with a one-unit change in the predictor."
   },
   {
     "objectID": "glossary.html#confidence-interval",
     "href": "glossary.html#confidence-interval",
-    "title": "Glossary of Key Terms",
+    "title": "THE TERMS BEHIND THE ANALYSIS.",
     "section": "Confidence interval",
     "text": "Confidence interval\nA confidence interval is a range of plausible values for an unknown population quantity, calculated using sample data. A 95% confidence interval is produced by a method that would contain the true value in approximately 95% of repeated samples under the method’s assumptions."
   },
   {
     "objectID": "glossary.html#correlation",
     "href": "glossary.html#correlation",
-    "title": "Glossary of Key Terms",
+    "title": "THE TERMS BEHIND THE ANALYSIS.",
     "section": "Correlation",
     "text": "Correlation\nCorrelation describes the strength and direction of an association between two variables. A correlation does not, by itself, establish that one variable causes changes in the other."
   },
   {
     "objectID": "glossary.html#directional-accuracy",
     "href": "glossary.html#directional-accuracy",
-    "title": "Glossary of Key Terms",
+    "title": "THE TERMS BEHIND THE ANALYSIS.",
     "section": "Directional accuracy",
     "text": "Directional accuracy\nDirectional accuracy measures how often a forecasting model correctly predicts the direction of a return: positive or negative. It does not measure how close the predicted return is to the actual return."
   },
   {
     "objectID": "glossary.html#forecast",
     "href": "glossary.html#forecast",
-    "title": "Glossary of Key Terms",
+    "title": "THE TERMS BEHIND THE ANALYSIS.",
     "section": "Forecast",
     "text": "Forecast\nA forecast is an estimate of a future or not-yet-observed value. In this project, the models use economic and financial predictors to forecast monthly stock-market returns."
   },
   {
     "objectID": "glossary.html#heteroskedasticity",
     "href": "glossary.html#heteroskedasticity",
-    "title": "Glossary of Key Terms",
+    "title": "THE TERMS BEHIND THE ANALYSIS.",
     "section": "Heteroskedasticity",
     "text": "Heteroskedasticity\nHeteroskedasticity occurs when the variance of a regression model’s errors is not constant across observations. It can affect conventional standard errors and statistical tests, even when the estimated regression coefficients remain unchanged."
   },
   {
     "objectID": "glossary.html#historical-mean-benchmark",
     "href": "glossary.html#historical-mean-benchmark",
-    "title": "Glossary of Key Terms",
+    "title": "THE TERMS BEHIND THE ANALYSIS.",
     "section": "Historical-mean benchmark",
     "text": "Historical-mean benchmark\nThe historical-mean benchmark forecasts each return using the average return observed in the training data. It provides a simple reference point for assessing whether more complicated models improve forecasting accuracy."
   },
   {
     "objectID": "glossary.html#lasso-regression",
     "href": "glossary.html#lasso-regression",
-    "title": "Glossary of Key Terms",
+    "title": "THE TERMS BEHIND THE ANALYSIS.",
     "section": "LASSO regression",
     "text": "LASSO regression\nLeast Absolute Shrinkage and Selection Operator (LASSO) is a regression method that adds a penalty to the model-fitting process. This penalty can shrink some estimated coefficients to exactly zero, effectively removing those predictors from the model."
   },
   {
     "objectID": "glossary.html#lagged-variable",
     "href": "glossary.html#lagged-variable",
-    "title": "Glossary of Key Terms",
+    "title": "THE TERMS BEHIND THE ANALYSIS.",
     "section": "Lagged variable",
     "text": "Lagged variable\nA lagged variable is a variable measured in an earlier period. Using lagged predictors helps ensure that a forecast is based on information that would have been available before the return being forecast."
   },
   {
     "objectID": "glossary.html#mean-absolute-error-mae",
     "href": "glossary.html#mean-absolute-error-mae",
-    "title": "Glossary of Key Terms",
+    "title": "THE TERMS BEHIND THE ANALYSIS.",
     "section": "Mean absolute error (MAE)",
     "text": "Mean absolute error (MAE)\nMean absolute error measures the average absolute difference between predicted and actual values. It describes the typical size of forecasting errors without allowing positive and negative errors to cancel each other out. Lower MAE indicates smaller average errors."
   },
   {
     "objectID": "glossary.html#multicollinearity",
     "href": "glossary.html#multicollinearity",
-    "title": "Glossary of Key Terms",
+    "title": "THE TERMS BEHIND THE ANALYSIS.",
     "section": "Multicollinearity",
     "text": "Multicollinearity\nMulticollinearity occurs when two or more predictors in a regression model are strongly related to one another. It can make individual coefficient estimates less precise and more difficult to interpret."
   },
   {
     "objectID": "glossary.html#newey-west-standard-errors",
     "href": "glossary.html#newey-west-standard-errors",
-    "title": "Glossary of Key Terms",
+    "title": "THE TERMS BEHIND THE ANALYSIS.",
     "section": "Newey-West standard errors",
     "text": "Newey-West standard errors\nNewey-West standard errors adjust statistical inference to account for heteroskedasticity and autocorrelation in regression errors. They can be used to produce adjusted standard errors, test statistics and p-values for regression coefficients."
   },
   {
     "objectID": "glossary.html#out-of-sample-forecasting",
     "href": "glossary.html#out-of-sample-forecasting",
-    "title": "Glossary of Key Terms",
+    "title": "THE TERMS BEHIND THE ANALYSIS.",
     "section": "Out-of-sample forecasting",
     "text": "Out-of-sample forecasting\nOut-of-sample forecasting evaluates predictions on observations that were not used to estimate the model. It provides a more realistic assessment of how a model may perform on new data."
   },
   {
     "objectID": "glossary.html#out-of-sample-r-squared",
     "href": "glossary.html#out-of-sample-r-squared",
-    "title": "Glossary of Key Terms",
+    "title": "THE TERMS BEHIND THE ANALYSIS.",
     "section": "Out-of-sample R-squared",
     "text": "Out-of-sample R-squared\nOut-of-sample R-squared compares a model’s forecasting errors with those of a reference forecast over the testing period. Its interpretation depends on the benchmark used; a positive value indicates improvement over that benchmark, while a negative value indicates worse performance. ## p-value {#p-value}\nA p-value measures how unusual the observed statistical result, or a more extreme result, would be if a specified null hypothesis were true. A small p-value provides evidence against that hypothesis. It does not measure the probability that the hypothesis is true or the practical importance of a result."
   },
   {
     "objectID": "glossary.html#predictor",
     "href": "glossary.html#predictor",
-    "title": "Glossary of Key Terms",
+    "title": "THE TERMS BEHIND THE ANALYSIS.",
     "section": "Predictor",
     "text": "Predictor\nA predictor is a variable used by a statistical model to help explain or forecast another variable. In this project, predictors include selected economic and financial indicators."
   },
   {
     "objectID": "glossary.html#quadratic-regression",
     "href": "glossary.html#quadratic-regression",
-    "title": "Glossary of Key Terms",
+    "title": "THE TERMS BEHIND THE ANALYSIS.",
     "section": "Quadratic regression",
     "text": "Quadratic regression\nQuadratic regression extends a linear regression model by including squared predictor terms. This allows the model to represent certain curved relationships between predictors and the response variable."
   },
   {
     "objectID": "glossary.html#response-variable",
     "href": "glossary.html#response-variable",
-    "title": "Glossary of Key Terms",
+    "title": "THE TERMS BEHIND THE ANALYSIS.",
     "section": "Response variable",
     "text": "Response variable\nThe response variable is the outcome that a statistical model attempts to explain or forecast. In this project, the response variables are monthly returns for the three stock-market indices."
   },
   {
     "objectID": "glossary.html#root-mean-squared-error-rmse",
     "href": "glossary.html#root-mean-squared-error-rmse",
-    "title": "Glossary of Key Terms",
+    "title": "THE TERMS BEHIND THE ANALYSIS.",
     "section": "Root mean squared error (RMSE)",
     "text": "Root mean squared error (RMSE)\nRoot mean squared error measures forecasting error by taking the square root of the average squared differences between predicted and actual values. Because errors are squared, larger mistakes receive greater weight. Lower RMSE indicates better forecasting accuracy."
   },
   {
     "objectID": "glossary.html#r-squared",
     "href": "glossary.html#r-squared",
-    "title": "Glossary of Key Terms",
+    "title": "THE TERMS BEHIND THE ANALYSIS.",
     "section": "R-squared",
     "text": "R-squared\nR-squared measures the proportion of variation in the response variable that is explained by a regression model in the data used to fit it. A higher value indicates that the model explains more of that variation, but does not necessarily mean it will forecast new observations accurately."
   },
   {
     "objectID": "glossary.html#standard-error",
     "href": "glossary.html#standard-error",
-    "title": "Glossary of Key Terms",
+    "title": "THE TERMS BEHIND THE ANALYSIS.",
     "section": "Standard error",
     "text": "Standard error\nA standard error measures the estimated uncertainty or sampling variability of a statistical estimate. For a regression coefficient, it indicates how precisely the coefficient has been estimated."
   },
   {
     "objectID": "glossary.html#statistical-significance",
     "href": "glossary.html#statistical-significance",
-    "title": "Glossary of Key Terms",
+    "title": "THE TERMS BEHIND THE ANALYSIS.",
     "section": "Statistical significance",
     "text": "Statistical significance\nA result is described as statistically significant when it meets a chosen threshold for evidence against a specified null hypothesis. In this project, a 5% significance level is commonly used. Statistical significance does not necessarily imply that a result is large, important in practice or useful for forecasting."
   },
   {
     "objectID": "glossary.html#testing-data",
     "href": "glossary.html#testing-data",
-    "title": "Glossary of Key Terms",
+    "title": "THE TERMS BEHIND THE ANALYSIS.",
     "section": "Testing data",
     "text": "Testing data\nTesting data are observations set aside to evaluate a model after it has been fitted. They are not used to estimate the model’s coefficients. Keeping the testing period separate helps assess how well the model forecasts observations it has not previously seen."
   },
   {
     "objectID": "glossary.html#training-data",
     "href": "glossary.html#training-data",
-    "title": "Glossary of Key Terms",
+    "title": "THE TERMS BEHIND THE ANALYSIS.",
     "section": "Training data",
     "text": "Training data\nTraining data are the observations used to estimate a statistical model. The model learns the relationships between its predictors and response variable from this portion of the data."
   },
   {
     "objectID": "about.html",
     "href": "about.html",
-    "title": "TWO RESEARCHERS. THREE MARKETS. ONE INVESTIGATION.",
+    "title": "THREE MARKETS. TWO RESEARCHERS. ONE INVESTIGATION.",
     "section": "",
     "text": "THE PEOPLE BEHIND THE PROJECT\n\n\n\n\nA closer look at the project behind the numbers.\n\n\nA Statistics Course Research Project at Brock University, exploring the relationship between economic indicators and stock-market returns.\n\n\nSTATISTICS FINANCIAL MARKETS BROCK UNIVERSITY"
   },
   {
     "objectID": "about.html#about-this-project",
     "href": "about.html#about-this-project",
-    "title": "TWO RESEARCHERS. THREE MARKETS. ONE INVESTIGATION.",
+    "title": "THREE MARKETS. TWO RESEARCHERS. ONE INVESTIGATION.",
     "section": "About this project",
     "text": "About this project\nHow much can economic and financial indicators tell us about the behaviour of the stock market?\nThis project explores that question by examining monthly returns for three major US stock-market indices: the Dow Jones Industrial Average, the S&P 500, and the Nasdaq Composite.\nUsing historical data and statistical modelling, we investigated whether selected economic indicators could help explain market returns and improve forecasts of future performance.\nThe project compares several forecasting approaches, evaluates their performance on observations outside the original training period, and considers what the results can—and cannot—tell us about predicting financial markets."
   },
   {
     "objectID": "about.html#the-researchers",
     "href": "about.html#the-researchers",
-    "title": "TWO RESEARCHERS. THREE MARKETS. ONE INVESTIGATION.",
+    "title": "THREE MARKETS. TWO RESEARCHERS. ONE INVESTIGATION.",
     "section": "The researchers",
     "text": "The researchers\nThis project was conducted by Dave Lepinoy and Sarah Rose Habgood as part of a Statistics Course Research Project at Brock University.\nTogether, we worked on collecting and preparing the data, developing the statistical models, evaluating their performance, and communicating the findings through this website."
   },
   {
     "objectID": "about.html#exploring-the-research",
     "href": "about.html#exploring-the-research",
-    "title": "TWO RESEARCHERS. THREE MARKETS. ONE INVESTIGATION.",
+    "title": "THREE MARKETS. TWO RESEARCHERS. ONE INVESTIGATION.",
     "section": "Exploring the research",
     "text": "Exploring the research\nThe website is organised around three stock-market indices, alongside a dedicated explanation of the research methods and results.\n\nDow Jones: An examination of forecasting performance for the Dow Jones Industrial Average.\nS&P 500: An investigation of the broader large-cap US market.\nNasdaq: An examination of the technology-heavy Nasdaq Composite.\nMethodology & Results: An overview of the datasets, statistical techniques, forecasting models, and evaluation methods used throughout the project.\n\nFor a closer look at how the analysis was conducted, visit the Methodology & Results page."
   },
   {
     "objectID": "dow-jones.html",
     "href": "dow-jones.html",
-    "title": "Dow Jones Industrial Average",
+    "title": "The Dow Jones.",
     "section": "",
     "text": "MARKET ANALYSIS · 01\n\n\n\nA closer look at whether commonly expected economic indicators can help explain and predict movements in the Dow Jones Industrial Average.\n\nBLUE CHIP · 30 COMPANIES"
   },
   {
     "objectID": "dow-jones.html#understanding-the-market",
     "href": "dow-jones.html#understanding-the-market",
-    "title": "Dow Jones Industrial Average",
+    "title": "The Dow Jones.",
     "section": "Understanding the market",
     "text": "Understanding the market\nThe Dow Jones Industrial Average (DJIA) is one of the most widely recognised stock market indices in the United States. It tracks 30 prominent publicly traded American companies.\nThis analysis investigates the relationship between monthly Dow Jones returns and a selection of economic indicators.\nThe central question is whether these indicators provide useful information when explaining historical market movements and forecasting future returns."
   },
   {
     "objectID": "dow-jones.html#the-forecasting-results",
     "href": "dow-jones.html#the-forecasting-results",
-    "title": "Dow Jones Industrial Average",
+    "title": "The Dow Jones.",
     "section": "The forecasting results",
     "text": "The forecasting results\nThe analysis compared multiple linear regression, quadratic regression and LASSO models. Their forecasting performance was evaluated using observations outside the original training period.\nThe final out-of-sample evaluation covered February 2020 to November 2026, consisting of 81 monthly observations.\n\nBest-performing model\nThe three-predictor multiple linear regression model achieved the lowest RMSE among the selected Dow Jones models.\n\n\nComparison with the historical-mean benchmark\n\n\n\nEvaluation measure\nImprovement\n\n\n\n\nRMSE\n1.63%\n\n\nMAE\n4.15%\n\n\n\nThese figures represent improvements over the historical-mean forecasting benchmark.\n\n\nWhat about the other models?\n\nThe quadratic regression extension performed worse than the linear model.\nLASSO selected an intercept-only model for the Dow Jones, meaning it did not retain any economic predictors.\nDespite improvements over the historical-mean benchmark, none of the selected models outperformed the always-positive directional benchmark.\n\n\n\nActual and forecast returns\nThe following chart compares actual monthly Dow Jones returns with forecasts from the three-predictor linear regression model. The historical-mean benchmark is included for reference.\n\n\n\n\n\n\n\n\nFigure 1: Actual monthly Dow Jones returns compared with three-predictor linear regression forecasts and the historical-mean benchmark.\n\n\n\n\n\n\nComparing actual and predicted returns\nThe scatter plot compares actual returns with predictions from all five model specifications. Points closer to the diagonal line represent more accurate predictions.\n\n\n\n\n\n\n\nComparing forecasting errors\nRMSE and MAE provide two complementary measures of forecasting error. Lower values indicate better forecasting performance.\n\n\n\n\n\n\nFigure 2: Dow Jones: root mean squared error (RMSE) comparison across forecasting models.\n\n\n\n\n\n\n\n\n\nFigure 3: Dow Jones: mean absolute error (MAE) comparison across forecasting models.\n\n\n\n\n\nDid the models predict market direction?\nDirectional accuracy measures how often a model correctly predicts whether the index will have a positive or negative monthly return. This is different from RMSE and MAE, which measure how close the predicted return is to the actual return.\nThe following table compares the three-predictor linear regression model, which achieved the lowest forecasting errors, with a simple always-positive benchmark.\n\n\n\nModel\nDirectional accuracy\n\n\n\n\nThree-predictor linear regression\n61.73%\n\n\nAlways-positive benchmark\n64.20%\n\n\n\nThe LASSO model achieved the highest directional accuracy among the five models, at 64.20%, matching the benchmark.\nThe always-positive benchmark simply predicts that the market will rise every month. Although this is a basic approach, it helps assess whether more complicated models actually improve on that prediction.\nNone of the selected models outperformed this benchmark in terms of directional accuracy. This illustrates why a model can produce smaller forecasting errors without necessarily being better at predicting whether the market will rise or fall."
   },
   {
     "objectID": "dow-jones.html#examining-the-regression-models",
     "href": "dow-jones.html#examining-the-regression-models",
-    "title": "Dow Jones Industrial Average",
+    "title": "The Dow Jones.",
     "section": "Examining the regression models",
     "text": "Examining the regression models\nThe original training analysis considered two multiple linear regression specifications. Both models used monthly economic indicators to explain subsequent Dow Jones returns.\nThe three-predictor model extended the two-predictor model by adding the percentage change in gold prices.\n\n\n\n\n\n\n\nModel\nEconomic predictors\n\n\n\n\nTwo-predictor\nUS CPI year-over-year inflation; policy uncertainty\n\n\nThree-predictor\nUS CPI year-over-year inflation; policy uncertainty; gold price change\n\n\n\n\nHow well did the models explain returns?\nThe following table summarises the explanatory power of the two regression specifications.\n\n\n\nMeasure\nTwo-predictor\nThree-predictor\n\n\n\n\nR-squared\n1.03%\n1.63%\n\n\nAdjusted R-squared\n0.49%\n0.83%\n\n\nResidual standard error\n4.010\n4.003\n\n\n\nThe three-predictor model explained slightly more variation in Dow Jones returns than the two-predictor model. However, both models had relatively low explanatory power.\n\n\nOverall model significance (ANOVA)\nAnalysis of variance (ANOVA) was used to assess whether the economic predictors, considered together, explained a statistically significant proportion of the variation in Dow Jones returns.\n\n\n\nModel\nF-statistic\np-value\n\n\n\n\nTwo-predictor\n1.92\n0.1481\n\n\nThree-predictor\n2.03\n0.1089\n\n\n\nNeither model was statistically significant at the 5% level. This means there is insufficient evidence that the predictors, considered jointly, provided significant explanatory power in the original training data.\nThese results are consistent with the relatively low R-squared values reported above.\n\n\nDid adding gold improve the model?\nA nested-model comparison tested whether including the gold price predictor significantly improved the three-predictor model.\nThe comparison produced an F-statistic of 2.2463 and a p-value of 0.1348.\nBecause this p-value exceeds 0.05, there is insufficient evidence that adding the gold price predictor significantly improved the model’s in-sample fit."
   },
   {
     "objectID": "dow-jones.html#examining-the-individual-predictors",
     "href": "dow-jones.html#examining-the-individual-predictors",
-    "title": "Dow Jones Industrial Average",
+    "title": "The Dow Jones.",
     "section": "Examining the individual predictors",
     "text": "Examining the individual predictors\nRegression coefficients estimate the relationship between each economic indicator and subsequent Dow Jones returns, holding the other predictors constant.\nHowever, ordinary regression standard errors can be unreliable when financial data exhibit heteroskedasticity or autocorrelation. For this reason, the analysis also used Newey–West standard errors, which account for heteroskedasticity and autocorrelation.\n\nNewey–West results\nThe following table reports the estimated coefficients and Newey–West p-values using a 12-month lag.\n\n\n\n\n\n\n\n\n\n\nPredictor\nTwo-predictor estimate\np-value\nThree-predictor estimate\np-value\n\n\n\n\nUS CPI inflation\n-0.2112\n0.2691\n-0.2284\n0.2477\n\n\nPolicy uncertainty\n0.0071\n0.2600\n0.0078\n0.2166\n\n\nGold price change\n—\n—\n-0.0710\n0.1738\n\n\n\nNone of the individual predictors was statistically significant at the 5% level using Newey–West standard errors.\nThe results also remained non-significant when the Newey–West lag length was varied between 3, 6, 9 and 12 months.\nThis suggests that the estimated relationships are not sufficiently strong to establish statistically significant individual predictor effects in the original training analysis.\n\n\nVisualising the three-predictor model coefficients\nThe following plot displays the estimated coefficients and approximate 95% Newey–West confidence intervals for the three-predictor linear regression model. Intervals that cross zero indicate that the corresponding coefficient is not statistically significant at the 5% level.\n\n\n\n\n\n\nFigure 4: Dow Jones three-predictor regression coefficient estimates with approximate 95% Newey-West confidence intervals."
   },
   {
     "objectID": "dow-jones.html#what-do-these-results-tell-us",
     "href": "dow-jones.html#what-do-these-results-tell-us",
-    "title": "Dow Jones Industrial Average",
+    "title": "The Dow Jones.",
     "section": "What do these results tell us?",
     "text": "What do these results tell us?\nThe Dow Jones results illustrate an important distinction between explaining historical returns and forecasting future returns.\nThe regression models explained only a small proportion of the variation in historical Dow Jones returns. Furthermore, none of the individual economic predictors demonstrated a statistically significant relationship using the robust inference procedure.\nNevertheless, the three-predictor model achieved the best relative forecasting performance among the selected Dow Jones models, improving on the historical-mean benchmark.\nThese findings do not necessarily contradict one another. A model can perform better than a benchmark on out-of-sample error measures without having statistically significant individual regression coefficients.\nHowever, the failure to outperform the always-positive directional benchmark highlights the limitations of using these economic indicators to predict the direction of Dow Jones movements."
   },
   {
     "objectID": "dow-jones.html#important-limitations",
     "href": "dow-jones.html#important-limitations",
-    "title": "Dow Jones Industrial Average",
+    "title": "The Dow Jones.",
     "section": "Important limitations",
     "text": "Important limitations\nThe results represent statistical associations rather than evidence of causation.\nSeveral limitations should be considered when interpreting the findings:\n\nLimited explanatory power: The selected economic indicators account for only a small proportion of the variation in Dow Jones returns.\nStatistical uncertainty: None of the individual predictors is statistically significant under Newey–West robust inference.\nModel specification: Other economic variables, market characteristics or nonlinear relationships may provide additional information.\nForecasting limitations: Improvements in RMSE and MAE do not necessarily translate into more accurate predictions of market direction.\nObservation period: Forecasting performance may vary under different economic conditions and over different testing periods.\nData timing: Publication-lag assumptions were applied when aligning economic indicators with returns. These assumptions were provisional and were not independently verified, so some risk of information-timing bias may remain.\n\nOverall, the findings suggest that the selected economic indicators offer limited explanatory and forecasting value for the Dow Jones Industrial Average."
   },
@@ -450,56 +450,56 @@
   {
     "objectID": "nasdaq.html",
     "href": "nasdaq.html",
-    "title": "Nasdaq Composite",
+    "title": "The Nasdaq Composite.",
     "section": "",
     "text": "MARKET ANALYSIS · 03\n\n\n\nAn investigation into the relationship between economic indicators and monthly returns of the Nasdaq Composite, with particular attention to forecasting performance.\n\nTECHNOLOGY-HEAVY · BROAD MARKET"
   },
   {
     "objectID": "nasdaq.html#understanding-the-market",
     "href": "nasdaq.html#understanding-the-market",
-    "title": "Nasdaq Composite",
+    "title": "The Nasdaq Composite.",
     "section": "Understanding the market",
     "text": "Understanding the market\nThe Nasdaq Composite is a broad stock market index containing thousands of securities listed on the Nasdaq Stock Market. It has substantial exposure to technology and growth-oriented companies.\nThis analysis investigates whether selected economic indicators help explain and forecast monthly Nasdaq Composite returns."
   },
   {
     "objectID": "nasdaq.html#the-forecasting-results",
     "href": "nasdaq.html#the-forecasting-results",
-    "title": "Nasdaq Composite",
+    "title": "The Nasdaq Composite.",
     "section": "The forecasting results",
     "text": "The forecasting results\nThe models were evaluated using observations outside the original training period. The final out-of-sample comparison covered February 2020 to November 2026, consisting of 81 monthly observations.\n\nBest-performing model\nUnlike the Dow Jones and S&P 500, the Nasdaq Composite achieved its lowest forecasting errors using the LASSO model.\n\n\n\nEvaluation measure\nLASSO model\nHistorical-mean benchmark\n\n\n\n\nRMSE\n5.7619\n6.0054\n\n\nMAE\n4.7125\n4.8340\n\n\n\nThe LASSO model achieved lower RMSE and MAE than the historical-mean benchmark during the evaluation period.\n\n\nActual and forecast returns\nThe following chart compares actual Nasdaq Composite returns with forecasts from the three-predictor linear regression model. This chart provides a view of the linear model’s forecasts; the LASSO model, rather than this linear specification, achieved the lowest RMSE and MAE.\n\n\n\n\n\n\n\n\nFigure 1: Actual monthly Nasdaq Composite returns compared with three-predictor linear regression forecasts and the historical-mean benchmark.\n\n\n\n\n\n\nComparing actual and predicted returns\nThe scatter plot compares actual returns with predictions from all five model specifications, including LASSO. Points closer to the diagonal line represent more accurate predictions.\n\n\n\n\n\n\n\nComparing forecasting errors\nRMSE and MAE provide complementary measures of forecasting error. Lower values indicate better forecasting performance.\n\n\n\n\n\n\nFigure 2: Nasdaq Composite: root mean squared error (RMSE) comparison across forecasting models.\n\n\n\n\n\n\n\n\n\nFigure 3: Nasdaq Composite: mean absolute error (MAE) comparison across forecasting models.\n\n\n\n\n\nDid the models predict market direction?\nDirectional accuracy measures how often a model correctly predicts whether the index will have a positive or negative monthly return. This is different from RMSE and MAE, which measure how close the predicted return is to the actual return.\nThe following table compares the LASSO model, which achieved the lowest forecasting errors, with a simple always-positive benchmark.\n\n\n\nModel\nDirectional accuracy\n\n\n\n\nLASSO\n58.02%\n\n\nAlways-positive benchmark\n62.96%\n\n\n\nThe two-predictor linear regression and two-predictor quadratic regression models achieved the highest directional accuracy among the five models, at 61.73%. Neither matched the benchmark.\nThe always-positive benchmark simply predicts that the market will rise every month. Although this is a basic approach, it helps assess whether more complicated models actually improve on that prediction.\nNone of the selected models outperformed this benchmark in terms of directional accuracy. This illustrates why a model can produce smaller forecasting errors without necessarily being better at predicting whether the market will rise or fall."
   },
   {
     "objectID": "nasdaq.html#what-did-lasso-select",
     "href": "nasdaq.html#what-did-lasso-select",
-    "title": "Nasdaq Composite",
+    "title": "The Nasdaq Composite.",
     "section": "What did LASSO select?",
     "text": "What did LASSO select?\nLASSO applies a penalty to regression coefficients, which can shrink some estimates to zero and remove their corresponding predictors from the model.\nFor the Nasdaq Composite, the selected LASSO model retained six economic predictors:\n\nCopper price change\nGold price change\nUSD/CAD exchange rate\nInflation expectations\nPolicy uncertainty\nProducer Price Index (PPI)\n\nThe Dow Jones and S&P 500 LASSO models selected intercept-only specifications, whereas the Nasdaq model retained these six predictors."
   },
   {
     "objectID": "nasdaq.html#examining-the-regression-models",
     "href": "nasdaq.html#examining-the-regression-models",
-    "title": "Nasdaq Composite",
+    "title": "The Nasdaq Composite.",
     "section": "Examining the regression models",
     "text": "Examining the regression models\n\nOverall model significance (ANOVA)\nAnalysis of variance (ANOVA) was used to assess whether the economic predictors, considered together, explained a statistically significant proportion of the variation in Nasdaq Composite returns.\n\n\n\nModel\nF-statistic\np-value\n\n\n\n\nTwo-predictor\n4.14\n0.0166\n\n\nThree-predictor\n4.07\n0.0073\n\n\n\nBoth regression models were statistically significant at the 5% level. The three-predictor model had the smaller p-value, indicating stronger evidence against the null hypothesis that all its slope coefficients were zero.\nHowever, this does not mean that the three-predictor model necessarily provides better forecasts. The LASSO model, which uses a different set of predictors, achieved the lowest forecasting errors for the Nasdaq during the evaluation period."
   },
   {
     "objectID": "nasdaq.html#examining-the-regression-coefficients",
     "href": "nasdaq.html#examining-the-regression-coefficients",
-    "title": "Nasdaq Composite",
+    "title": "The Nasdaq Composite.",
     "section": "Examining the regression coefficients",
     "text": "Examining the regression coefficients\nThe following plot presents the estimated coefficients from the three-predictor linear regression model, together with approximate 95% Newey–West confidence intervals. This is a separate regression specification from the six-predictor LASSO model that achieved the best forecasting performance.\n\n\n\n\n\n\nFigure 4: Nasdaq Composite three-predictor regression coefficient estimates with approximate 95% Newey-West confidence intervals.\n\n\n\nThe Newey–West results identified policy uncertainty and the USD/CAD exchange rate as statistically significant individual predictors at the 5% level in this three-predictor regression specification. Inflation expectations narrowly missed the 5% threshold.\nThese coefficient results should not be confused with the LASSO model’s predictor selection. They describe a separate regression specification."
   },
   {
     "objectID": "nasdaq.html#what-do-these-results-tell-us",
     "href": "nasdaq.html#what-do-these-results-tell-us",
-    "title": "Nasdaq Composite",
+    "title": "The Nasdaq Composite.",
     "section": "What do these results tell us?",
     "text": "What do these results tell us?\nThe Nasdaq Composite differed from the other two indices in the model that achieved the lowest forecasting errors. LASSO retained six predictors and outperformed the historical-mean benchmark on both RMSE and MAE during the evaluation period.\nThis suggests that the relationship between economic indicators and market returns may vary across stock market indices. A model that performs best for one index does not necessarily perform best for another.\nThe results do not establish that the selected predictors will continue to improve forecasts in future periods. Their usefulness may depend on the economic environment and the evaluation period."
   },
   {
     "objectID": "nasdaq.html#important-limitations",
     "href": "nasdaq.html#important-limitations",
-    "title": "Nasdaq Composite",
+    "title": "The Nasdaq Composite.",
     "section": "Important limitations",
     "text": "Important limitations\nThe results represent statistical associations rather than evidence of causation.\nSeveral limitations should be considered:\n\nForecasting uncertainty: Performance during one evaluation period may not continue under different economic conditions.\nModel selection: LASSO predictor selection depends on the penalty applied and the data used to estimate the model.\nStatistical uncertainty: Individual coefficient estimates and predictor selection should be interpreted with appropriate caution.\nModel specification: Other economic indicators or alternative model structures may provide additional information.\nData timing: Publication-lag assumptions were applied when aligning economic indicators with returns. These assumptions were provisional and were not independently verified, so some risk of information-timing bias may remain.\n\nOverall, LASSO achieved the strongest relative forecasting performance for the Nasdaq Composite among the selected models, although the results should not be interpreted as evidence of reliable future market predictions."
   }
